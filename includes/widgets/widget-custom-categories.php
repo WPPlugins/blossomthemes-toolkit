@@ -54,7 +54,8 @@ class Bttk_Custom_Categories extends WP_Widget {
 
 				if( isset($img) && is_array($img) && isset($img[0]) )
 				{
-					$url1 = wp_get_attachment_image_url( $img[0], 'post-slider-thumb-size' );
+					$ccw_img_size = apply_filters('bttk_ccw_img_size','post-slider-thumb-size');
+					$url1 = wp_get_attachment_image_url( $img[0], $ccw_img_size );
 	                if(!isset($url))
 	                {
 	                    $url1 = wp_get_attachment_image_url( $img[0], 'thumbnail' );

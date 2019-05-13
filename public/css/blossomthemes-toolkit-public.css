@@ -882,10 +882,26 @@
 	.archive .trip-content-area .grid .btn-loadmore{
 	  grid-column: 1 / span 2
 	}
+
+	.portfolio-img-holder .portfolio-item {
+		width: 50%;
+	}
 }
 
 @media only screen and (max-width: 767px){
 	.archive .trip-content-area .grid .btn-loadmore{
 	  grid-column: 1 / span 1
+	}
+
+	.portfolio-img-holder .portfolio-item {
+		width: 100%;
+		float: none;
+		padding-left: 0;
+		padding-right: 0;
+	}
+
+	.portfolio-holder .entry-header, 
+	.portfolio-holder .entry-content {
+		max-width: 100%;
 	}
 }

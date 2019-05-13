@@ -4,7 +4,7 @@ Donate link: https://blossomthemes.com
 Tags: toolkit, blossom
 Requires at least: 4.3
 Tested up to: 5.0.0
-Stable tag: 2.1.0
+Stable tag: 2.1.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -110,5 +110,9 @@ Blossom: Twitter Feed-- You can now show your twitter news feed right on your we
 
 = 2.1.0 = 
 * Featured Page Widget Issue fixed
+
+= 2.1.1 = 
+* Fontawesome 5.6.3 updated
+* Portfolio responsive design issue fixed
 
 
