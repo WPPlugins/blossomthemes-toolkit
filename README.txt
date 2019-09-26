@@ -4,7 +4,7 @@ Donate link: https://blossomthemes.com
 Tags: toolkit, blossom
 Requires at least: 4.3
 Tested up to: 5.0.0
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -14,20 +14,20 @@ BlossomThemes Toolkit provides you necessary widgets for better and effective bl
 
 BlossomThemes Toolkit is a lightweight and safe plugin that generates 12 much-necessary custom widgets. This plugin is optimized for BlossomTheme’s themes but also works great with other themes. 
 
-Following widgets are included in the toolkit:
+= Widgets included in  BlossomThemes Toolkit = 
 
-Blossom: Advertisement-- This widget lets you add advertisements on your website.
-Blossom: Author Bio-- You can place the author bio on sidebars using this widget.
-Blossom: Custom Categories-- You can add images to the categories and also display post counts of the selected category using this widget.
-Blossom: Facebook Page-- This widget allows you to show your Facebook page on your WordPress website.
-Blossom: Image Text-- You can add your favorite image with caption and link with this widget.
-Blossom: Pinterest-- This widget lets you show your latest pins on your WordPress website.
-Blossom: Popular Post- This widget helps you show popular posts of your website.
-Blossom: Posts Category Slider-- You can display the posts of selected category in a slider using this widget.
-Blossom: Recent Post-- This widget helps you display recent posts of your website.
-Blossom: Snapchat Snapcode-- You can show your Snapchat’s snapcode using this widget.
-Blossom: Social Media-- This widget allows you to add social media links on your website.
-Blossom: Twitter Feed-- You can now show your twitter news feed right on your website using this widget
+* Blossom: Advertisement-- This widget lets you add advertisements on your website.
+* Blossom: Author Bio-- You can place the author bio on sidebars using this widget.
+* Blossom: Custom Categories-- You can add images to the categories and also display post counts of the selected category using this widget.
+* Blossom: Facebook Page-- This widget allows you to show your Facebook page on your WordPress website.
+* Blossom: Image Text-- You can add your favorite image with caption and link with this widget.
+* Blossom: Pinterest-- This widget lets you show your latest pins on your WordPress website.
+* Blossom: Popular Post- This widget helps you show popular posts of your website.
+* Blossom: Posts Category Slider-- You can display the posts of selected category in a slider using this widget.
+* Blossom: Recent Post-- This widget helps you display recent posts of your website.
+* Blossom: Snapchat Snapcode-- You can show your Snapchat’s snapcode using this widget.
+* Blossom: Social Media-- This widget allows you to add social media links on your website.
+* Blossom: Twitter Feed-- You can now show your twitter news feed right on your website using this widget
 
 
 
@@ -114,5 +114,9 @@ Blossom: Twitter Feed-- You can now show your twitter news feed right on your we
 = 2.1.1 = 
 * Fontawesome 5.6.3 updated
 * Portfolio responsive design issue fixed
+
+= 2.1.2 = 
+* CSS conflict issue fixed
+* Assets handler corrected
 
 

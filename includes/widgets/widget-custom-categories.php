@@ -105,10 +105,6 @@ class Bttk_Custom_Categories extends WP_Widget {
             <input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'target' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'target' ) ); ?>" type="checkbox" value="1" <?php echo checked($target,1);?> /><?php esc_html_e( 'Open in new Tab', 'blossomthemes-toolkit' ); ?> </label>
         </p>
 		<?php
-		// echo 
-		// '<script>
-		// 	$(".bttk-categories-select-'.$ran.'").siblings(".chosen-container").eq( 1 ).css( "display", "none" );
-		// </script>';
 		echo
 			'<script>
 			jQuery(document).ready(function($){
@@ -129,29 +125,31 @@ class Bttk_Custom_Categories extends WP_Widget {
 			</script>';
 		?>
 		<style>
-		.chosen-container{
+		.bttk-custom-cats .chosen-container{
 			width: 100% !important;
 			margin-bottom: 10px;
 		}
-		.chosen-container:nth-of-type(2) {
+		.bttk-custom-cats .chosen-container:nth-of-type(2) {
     		display: none;
-		} 
+		}
 		</style>
-		<select name="<?php echo $this->get_field_name( 'categories[]' );?>" class="bttk-categories-select-<?php echo $ran;?>" id="bttk-categories-select-<?php echo $ran;?>" multiple style="width:350px;" tabindex="4">
-		  	<?php
-		  	$categories = get_categories();
-		  	$categories = get_categories( array(
-			    'orderby' => 'name',
-			) );
-			 
-			foreach ( $categories as $category ) {
-			    printf( '<option value="%1$s">%2$s</option>',
-			        esc_html( $category->term_id ),
-			        esc_html( $category->name )
-			    );
-			}
-		  	?>
-		</select>
+		<div class="bttk-custom-cats">
+			<select name="<?php echo $this->get_field_name( 'categories[]' );?>" class="bttk-categories-select-<?php echo $ran;?>" id="bttk-categories-select-<?php echo $ran;?>" multiple style="width:350px;" tabindex="4">
+			  	<?php
+			  	$categories = get_categories();
+			  	$categories = get_categories( array(
+				    'orderby' => 'name',
+				) );
+				 
+				foreach ( $categories as $category ) {
+				    printf( '<option value="%1$s">%2$s</option>',
+				        esc_html( $category->term_id ),
+				        esc_html( $category->name )
+				    );
+				}
+			  	?>
+			</select>
+		</div>
 		<span class="bttk-option-side-note" class="example-text"><?php $bold = '<b>'; $boldclose = '</b>'; echo sprintf( __('To set thumbnail for categories, go to %1$sPosts > Categories%2$s and %3$sEdit%4$s the categories.','blossomthemes-toolkit'), $bold, $boldclose, $bold, $boldclose);?></span>
 		<?php 
 	}
