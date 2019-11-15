@@ -43,13 +43,15 @@ class Bttk_Recent_Post extends WP_Widget {
         $cats[]     = '';
         $cat        = apply_filters( 'bttk_pro_exclude_categories', $cats );
         $style      = ! empty( $instance['style'] ) ? $instance['style'] : 'style-one';
+
         $target = 'target="_self"';
-        if( isset($instance['target']) && $instance['target']!='' )
-        {
+        if( isset($instance['target']) && $instance['target']!='' ){
             $target = 'target="_blank"';
         }
 
-        global $post;
+        $obj = new BlossomThemes_Toolkit_Functions;
+
+        $bttk_recent_post_size = apply_filters('bttk_recent_post_size', 'post-slider-thumb-size');
         $qry = new WP_Query( array(
             'post_type'             => 'post',
             'post_status'           => 'publish',
@@ -62,39 +64,42 @@ class Bttk_Recent_Post extends WP_Widget {
             ob_start();
             if( $title ) echo $args['before_title'] . apply_filters( 'widget_title', $title, $instance, $this->id_base ) . $args['after_title'];
             ?>
-            <ul class="<?php echo esc_attr($style);?>">
+            <ul class="<?php echo esc_attr( $style );?>">
                 <?php 
                 while( $qry->have_posts() ){
                     $qry->the_post();
                 ?>
                     <li>
-                        <?php if( has_post_thumbnail() && $show_thumb ){ ?>
+                        <?php 
+                        if( $show_thumb ){ ?>
                             <a <?php echo $target; ?> href="<?php the_permalink();?>" class="post-thumbnail">
                                 <?php 
-                                $bttk_recent_post_size = apply_filters('bttk_recent_post_size', 'post-slider-thumb-size');
-                                the_post_thumbnail( $bttk_recent_post_size );
+                                    if( has_post_thumbnail() && $show_thumb ){ 
+                                        the_post_thumbnail( $bttk_recent_post_size, array( 'itemprop' => 'image' ) );
+                                    }
+                                    if( $show_thumb && !has_post_thumbnail() ){ 
+                                        //fallback svg
+                                        $obj->bttk_get_fallback_svg( $bttk_recent_post_size );
+                                    }
                                 ?>
                             </a>
-                        <?php 
-                        }
-                        if( $show_thumb && !has_post_thumbnail() ){
-                            echo '<a '.$target.' href="'.esc_url(get_the_permalink()).'" class="post-thumbnail"><img src="'.esc_url(BTTK_FILE_URL).'/public/css/image/no-featured-img.png"></a>';
-                        }
+                        <?php }
                         ?>
                         <div class="entry-header">
-                                <?php
-                                $category_detail = get_the_category($post->ID);//$post->ID
-                                echo '<span class="cat-links">';
-                                foreach($category_detail as $cd){
+                            <?php
+                            $category_detail = get_the_category( get_the_ID() );
+                            echo '<span class="cat-links">';
+                            foreach( $category_detail as $cd ){
                                 echo '<a '.$target.' href="' . esc_url( get_category_link( $cd->term_id ) ) . '" alt="' . esc_attr( sprintf( __( 'View all posts in %s', 'blossomthemes-toolkit' ), $cd->name ) ) . '">' . esc_html( $cd->name ) . '</a>';
-                                }
-                                echo '</span>';
-                                ?>
+                            }
+                            echo '</span>';
+                            ?>
                             <h3 class="entry-title"><a <?php echo $target; ?> href="<?php the_permalink(); ?>"><?php the_title();?></a></h3>
+
                             <?php if( $show_date ) { ?>
                                 <div class="entry-meta">
                                     <span class="posted-on"><a <?php echo $target; ?> href="<?php the_permalink(); ?>">
-                                        <time datetime="<?php printf( __( '%1$s', 'blossomthemes-toolkit' ), get_the_date('Y-m-d') ); ?>"><?php printf( __( '%1$s', 'blossomthemes-toolkit' ), get_the_date('F j, Y') ); ?></time></a>
+                                        <time datetime="<?php printf( __( '%1$s', 'blossomthemes-toolkit' ), get_the_date('Y-m-d') ); ?>"><?php printf( __( '%1$s', 'blossomthemes-toolkit' ), get_the_date() ); ?></time></a>
                                     </span>
                                 </div>
                             <?php } ?>
@@ -102,6 +107,7 @@ class Bttk_Recent_Post extends WP_Widget {
                     </li>        
                 <?php    
                 }
+                wp_reset_postdata();  
             ?>
             </ul>
             <?php
@@ -109,7 +115,6 @@ class Bttk_Recent_Post extends WP_Widget {
             echo apply_filters( 'blossom_recent_post_widget_filter', $html, $args, $instance );
             echo $args['after_widget'];   
         }
-        wp_reset_postdata();  
     }
 
     //function to add different styling classes
@@ -137,7 +142,7 @@ class Bttk_Recent_Post extends WP_Widget {
         $show_thumbnail = ! empty( $instance['show_thumbnail'] ) ? $instance['show_thumbnail'] : '';
         $show_postdate  = ! empty( $instance['show_postdate'] ) ? $instance['show_postdate'] : '';
         $style          = ! empty( $instance['style'] ) ? $instance['style'] : 'style-one';
-        $target    = ! empty( $instance['target'] ) ? $instance['target'] : '';
+        $target         = ! empty( $instance['target'] ) ? $instance['target'] : '';
         ?>
         
         <p>

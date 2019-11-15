@@ -381,6 +381,7 @@ class Blossomthemes_Toolkit_Admin {
 				'has_archive'         => false,		
 				'exclude_from_search' => false,
 				'show_in_nav_menus'	  => true,
+				'show_in_rest'   	  => true,
 				'supports' 			  => array( 'title', 'editor', 'author', 'thumbnail', 'excerpt' ),
                 'rewrite'             => array( 'slug' => 'portfolio' ),
 			),
@@ -435,6 +436,7 @@ class Blossomthemes_Toolkit_Admin {
 		'public'                => true,
 		'show_ui'               => true,
 		'show_in_menu'          => true,
+		'show_in_rest'          => $value['show_in_rest'],
 		'menu_icon'             => $value['dashicon'],
 		'show_in_admin_bar'     => true,
 		'show_in_nav_menus'     => $value['show_in_nav_menus'],
@@ -481,6 +483,7 @@ class Blossomthemes_Toolkit_Admin {
 					'show_ui'           => true,
 					'show_admin_column' => true,
 					'show_in_nav_menus' => true,
+					'show_in_rest'      => true,
 					'rewrite'           => array( 'slug' => $value['taxonomy_slug'], 'hierarchical' => true ),
 				);
 				register_taxonomy( $value['taxonomy'], array( $key ), $args );

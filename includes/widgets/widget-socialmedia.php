@@ -85,7 +85,6 @@ class Bttk_Social_Links extends WP_Widget {
         // print_r($instance);
         $title  = ! empty( $instance['title'] ) ? $instance['title'] : '';        
         $size   = isset($instance['size'])?esc_attr($instance['size']):'20';
-        // $allowed_socicon = $this->bttk_allowed_socicons();
         echo $args['before_widget'];
         ob_start();
         if( $title ) echo $args['before_title'] . apply_filters( 'widget_title', $title, $instance, $this->id_base ) . $args['after_title'];
@@ -97,26 +96,26 @@ class Bttk_Social_Links extends WP_Widget {
             <ul class="social-networks">
                 <?php
                     $arr_keys  = array_keys( $icons );
-                    foreach ($arr_keys as $key => $value)
+                    foreach ( $arr_keys as $key => $value )
                     { 
                         if ( array_key_exists( $value, $instance['social'] ) )
                         { 
-                            if(isset($instance['social'][$value]) && !empty($instance['social'][$value]))
+                            if( isset( $instance['social'][$value] ) && !empty( $instance['social'][$value] ) )
                             {
-                                if(!isset($instance['social_profile'][$value]) || (isset($instance['social_profile'][$value]) && $instance['social_profile'][$value] == ''))
+                                if( !isset( $instance['social_profile'][$value] ) || ( isset( $instance['social_profile'][$value] ) && $instance['social_profile'][$value] == '' ) )
                                 {
                                     $icon = $this->bttk_get_social_icon_name( $instance['social'][$value] );
-                                    $class = ($icon == 'rss') ? 'fas fa-'.$icon : 'fab fa-'.$icon;
+                                    $class = ( $icon == 'rss' ) ? 'fas fa-'.$icon : 'fab fa-'.$icon;
                                 }
-                                elseif(isset($instance['social_profile'][$value]) && !empty($instance['social_profile'][$value]))
+                                elseif( isset( $instance['social_profile'][$value] ) && !empty( $instance['social_profile'][$value] ) )
                                 {
                                     $icon = $instance['social_profile'][$value] ;
-                                    $class = ($icon == 'rss') ? 'fas fa-'.$icon : 'fab fa-'.$icon;
+                                    $class = ( $icon == 'rss' ) ? 'fas fa-'.$icon : 'fab fa-'.$icon;
                                 }
                                 ?>
                                 <li class="bttk-social-icon-wrap">
-                                    <a title="<?php echo esc_attr($instance['social'][$value]);?>" <?php if(isset($instance['target']) && $instance['target']=='1'){ echo "target=_blank"; } ?> href="<?php echo esc_url($instance['social'][$value]);?>">
-                                        <span class="bttk-social-links-field-handle"><i class="<?php echo esc_attr($class);?>"></i></span>
+                                    <a title="<?php echo esc_attr( $instance['social'][$value] );?>" <?php if( isset( $instance['target'] ) && $instance['target']=='1' ){ echo "target=_blank"; } ?> href="<?php echo esc_url( $instance['social'][$value] );?>">
+                                        <span class="bttk-social-links-field-handle"><i class="<?php echo esc_attr( $class );?>"></i></span>
                                     </a>
                                 </li>
                             <?php
@@ -130,13 +129,6 @@ class Bttk_Social_Links extends WP_Widget {
         echo apply_filters( 'blossom_socialmedia_widget_filter', $html, $args, $instance );
         echo $args['after_widget'];
         }
-    }
-        // /**
-    //  * Get the allowed socicon lists.
-    //  * @return array
-    //  */
-    function bttk_allowed_socicons() {
-        return apply_filters( 'bttk_social_icons_allowed_socicon', array( 'modelmayhem', 'mixcloud', 'drupal', 'swarm', 'istock', 'yammer', 'ello', 'stackoverflow', 'persona', 'triplej', 'houzz', 'rss', 'paypal', 'odnoklassniki', 'airbnb', 'periscope', 'outlook', 'coderwall', 'tripadvisor', 'appnet', 'goodreads', 'tripit', 'lanyrd', 'slideshare', 'buffer', 'disqus', 'vk', 'whatsapp', 'patreon', 'storehouse', 'pocket', 'mail', 'blogger', 'technorati', 'reddit', 'dribbble', 'stumbleupon', 'digg', 'envato', 'behance', 'delicious', 'deviantart', 'forrst', 'play', 'zerply', 'wikipedia', 'apple', 'flattr', 'github', 'renren', 'friendfeed', 'newsvine', 'identica', 'bebo', 'zynga', 'steam', 'xbox', 'windows', 'qq', 'douban', 'meetup', 'playstation', 'android', 'snapchat', 'twitter', 'facebook', 'google-plus', 'pinterest', 'foursquare', 'yahoo', 'skype', 'yelp', 'feedburner', 'linkedin', 'viadeo', 'xing', 'myspace', 'soundcloud', 'spotify', 'grooveshark', 'lastfm', 'youtube', 'vimeo', 'dailymotion', 'vine', 'flickr', '500px', 'instagram', 'wordpress', 'tumblr', 'twitch', '8tracks', 'amazon', 'icq', 'smugmug', 'ravelry', 'weibo', 'baidu', 'angellist', 'ebay', 'imdb', 'stayfriends', 'residentadvisor', 'google', 'yandex', 'sharethis', 'bandcamp', 'itunes', 'deezer', 'medium', 'telegram', 'openid', 'amplement', 'viber', 'zomato', 'quora', 'draugiem', 'endomodo', 'filmweb', 'stackexchange', 'wykop', 'teamspeak', 'teamviewer', 'ventrilo', 'younow', 'raidcall', 'mumble', 'bebee', 'hitbox', 'reverbnation', 'formulr', 'battlenet', 'chrome', 'diablo', 'discord', 'issuu', 'macos', 'firefox', 'heroes', 'hearthstone', 'overwatch', 'opera', 'warcraft', 'starcraft', 'keybase', 'alliance', 'livejournal', 'googlephotos', 'horde', 'etsy', 'zapier', 'google-scholar', 'researchgate' ) );
     }
 
     /**
@@ -226,39 +218,39 @@ class Bttk_Social_Links extends WP_Widget {
 
         <ul class="bttk-sortable-links" id="<?php echo esc_attr( $this->get_field_id( 'bttk-social-links' ) ); ?>">
         <?php
-        if(isset($instance['social']) && !empty($instance['social']))
+        if( isset( $instance['social'] ) && !empty( $instance['social'] ) )
         {
             $icons  = $instance['social'];
             $arr_keys  = array_keys( $icons );
             
-            if(isset($arr_keys))
+            if( isset( $arr_keys ) )
             {
-                foreach ($arr_keys as $key => $value)
+                foreach ( $arr_keys as $key => $value )
                 { 
                     if ( array_key_exists( $value, $instance['social'] ) )
                     {                        
-                        if(isset($instance['social'][$value]) && !empty($instance['social'][$value]))
+                        if( isset( $instance['social'][$value] ) && !empty( $instance['social'][$value] ) )
                         {
-                            if(!isset($instance['social_profile'][$value]) || (isset($instance['social_profile'][$value]) && $instance['social_profile'][$value] == ''))
+                            if( !isset( $instance['social_profile'][$value] ) || ( isset( $instance['social_profile'][$value] ) && $instance['social_profile'][$value] == '' ) )
                             {
                                 $icon = $this->bttk_get_social_icon_name( $instance['social'][$value] );
-                                $class = ($icon == 'rss') ? 'fas fa-'.$icon : 'fab fa-'.$icon;
+                                $class = ( $icon == 'rss' ) ? 'fas fa-'.$icon : 'fab fa-'.$icon;
                             }
-                            elseif(isset($instance['social_profile'][$value]) && !empty($instance['social_profile'][$value]))
+                            elseif( isset( $instance['social_profile'][$value] ) && !empty( $instance['social_profile'][$value] ) )
                             {
                                 $icon = $instance['social_profile'][$value] ;
-                                $class = ($icon == 'rss') ? 'fas fa-'.$icon : 'fab fa-'.$icon;
+                                $class = ( $icon == 'rss' ) ? 'fas fa-'.$icon : 'fab fa-'.$icon;
                             }
                             ?>
                                 <li class="bttk-social-icon-wrap" data-id="<?php echo $value;?>">
                                         <span class="btab-social-links-sortable-handle"></span>
-                                        <span class="bttk-social-links-field-handle"><i class="<?php echo esc_attr($class);?>"></i></span>
+                                        <span class="bttk-social-links-field-handle"><i class="<?php echo esc_attr( $class );?>"></i></span>
                                         <label for="<?php echo esc_attr( $this->get_field_id( 'social_profile['.$value.']' ) ); ?>"><?php esc_html_e( 'Social Icon', 'blossomthemes-toolkit' ); ?></label>
                                         <span class="example-text">Example: facebook</span>
-                                        <div class="social-search-wrap"><input class="user-social-profile" id="<?php echo esc_attr( $this->get_field_id( 'social_profile['.$value.']' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'social_profile['.$value.']' ) ); ?>" type="text" value="<?php echo esc_attr($icon);?>" /></div>
+                                        <div class="social-search-wrap"><input class="user-social-profile" id="<?php echo esc_attr( $this->get_field_id( 'social_profile['.$value.']' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'social_profile['.$value.']' ) ); ?>" type="text" value="<?php echo esc_attr( $icon );?>" /></div>
                                         <label class="link-label" for="<?php echo esc_attr( $this->get_field_name( 'social['.$value.']' ) ) ?>"><?php esc_html_e( 'Link', 'blossomthemes-toolkit' ); ?></label>
                                         <span class="example-text">Example: http://facebook.com</span>
-                                        <input class="bttk-social-length" id="<?php echo esc_attr( $this->get_field_name( 'social['.$value.']' ) ) ?>" name="<?php echo esc_attr( $this->get_field_name( 'social['.$value.']' ) ) ?>" type="text" value="<?php echo esc_url($instance['social'][$value]);?>" />
+                                        <input class="bttk-social-length" id="<?php echo esc_attr( $this->get_field_name( 'social['.$value.']' ) ) ?>" name="<?php echo esc_attr( $this->get_field_name( 'social['.$value.']' ) ) ?>" type="text" value="<?php echo esc_url( $instance['social'][$value] );?>" />
                                         <span class="del-bttk-icon"><i class="fas fa-times"></i></span>
                                 </li>
                         <?php
@@ -291,29 +283,29 @@ class Bttk_Social_Links extends WP_Widget {
     public function update( $new_instance, $old_instance ) {
         $instance = array();
         $instance['title'] = ! empty( $new_instance['title'] ) ? sanitize_text_field( $new_instance['title'] ) : '';
-        $instance['target'] = $new_instance['target'];
-        $instance['size'] = $new_instance['size'];
+        $instance['target']          = ( ! empty( $new_instance['target'] ) ) ? esc_attr( $new_instance['target'] ) : '';
+        $instance['size']          = ( ! empty( $new_instance['size'] ) ) ? esc_attr( $new_instance['size'] ) : '';
        
-        if(isset($new_instance['social']) && !empty($new_instance['social']))
+        if( isset( $new_instance['social'] ) && !empty( $new_instance['social'] ) )
         {
             $arr_keys  = array_keys( $new_instance['social'] );
                     
-            foreach ($arr_keys as $key => $value)
+            foreach ( $arr_keys as $key => $value )
             { 
-                if ( array_key_exists( $value,$new_instance['social'] ) )
+                if ( array_key_exists( $value, $new_instance['social'] ) )
                 {                     
                     $instance['social'][$value] =  $new_instance['social'][$value];                   
                 }
             }
         }
 
-        if(isset($new_instance['social_profile']) && !empty($new_instance['social_profile']))
+        if( isset( $new_instance['social_profile'] ) && !empty( $new_instance['social_profile'] ) )
         {
             $arr_keys  = array_keys( $new_instance['social_profile'] );
                     
-            foreach ($arr_keys as $key => $value)
+            foreach ( $arr_keys as $key => $value )
             { 
-                if ( array_key_exists( $value,$new_instance['social_profile'] ) )
+                if ( array_key_exists( $value, $new_instance['social_profile'] ) )
                 { 
                     
                     $instance['social_profile'][$value] =  $new_instance['social_profile'][$value];

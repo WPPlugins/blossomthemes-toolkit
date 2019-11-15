@@ -51,8 +51,7 @@ class BlossomThemes_Toolkit_Team_Member_Widget extends WP_Widget {
         $image       = ! empty( $instance['image'] ) ? $instance['image'] : '';
 
         $target = 'target="_blank"';
-        if( isset($instance['target']) && $instance['target']!='' )
-        {
+        if( isset($instance['target']) && $instance['target']!='' ){
             $target = 'target="_self"';
         }
 
@@ -69,14 +68,13 @@ class BlossomThemes_Toolkit_Team_Member_Widget extends WP_Widget {
                             $attachment_id = $obj->bttk_get_attachment_id( $image );
                         }
                         $icon_img_size = apply_filters( 'bttk_team_member_icon_img_size', 'thumbnail' );
+                        ?>
+                        <div class="image-holder">
+                            <?php echo wp_get_attachment_image( $attachment_id, $icon_img_size, false, array( 'alt' => esc_attr( $name )));?>
+                        </div>
+                    <?php
                     }
                     ?>
-                    <?php if( $image ){ ?>
-                        <div class="image-holder">
-                            <?php echo wp_get_attachment_image( $attachment_id, $icon_img_size, false, 
-                                        array( 'alt' => esc_attr( $name )));?>
-                        </div>
-                    <?php } ?>
 
                     <div class="text-holder">
                     <?php 
@@ -103,8 +101,7 @@ class BlossomThemes_Toolkit_Team_Member_Widget extends WP_Widget {
                 <div class="bttk-team-inner-holder-modal">
                     <?php if( $image ){ ?>
                         <div class="image-holder">
-                            <?php echo wp_get_attachment_image( $attachment_id, $icon_img_size, false, 
-                                        array( 'alt' => esc_attr( $name )));?>
+                            <?php echo wp_get_attachment_image( $attachment_id, $icon_img_size, false, array( 'alt' => esc_attr( $name )));?>
                         </div>
                     <?php } ?>
 
@@ -165,18 +162,18 @@ class BlossomThemes_Toolkit_Team_Member_Widget extends WP_Widget {
     public function form( $instance ) {
         
         $obj = new BlossomThemes_Toolkit_Functions();
-        $name               = ! empty( $instance['name'] ) ? $instance['name'] : '' ;        
-        $description        = ! empty( $instance['description'] ) ? $instance['description'] : '';
-        $linkedin           = ! empty( $instance['linkedin'] ) ? $instance['linkedin'] : '';
-        $twitter            = ! empty( $instance['twitter'] ) ? $instance['twitter'] : '';
-        $facebook           = ! empty( $instance['facebook'] ) ? $instance['facebook'] : '';
-        $instagram          = ! empty( $instance['instagram'] ) ? $instance['instagram'] : '';
-        $youtube            = ! empty( $instance['youtube'] ) ? $instance['youtube'] : '';
-        $dribbble           = ! empty( $instance['dribbble'] ) ? $instance['dribbble'] : '';
-        $behance            = ! empty( $instance['behance'] ) ? $instance['behance'] : '';
-        $designation        = ! empty( $instance['designation'] ) ? $instance['designation'] : '';
-        $image              = ! empty( $instance['image'] ) ? $instance['image'] : '';
-        $target    = ! empty( $instance['target'] ) ? $instance['target'] : '';
+        $name        = ! empty( $instance['name'] ) ? $instance['name'] : '' ;        
+        $description = ! empty( $instance['description'] ) ? $instance['description'] : '';
+        $linkedin    = ! empty( $instance['linkedin'] ) ? $instance['linkedin'] : '';
+        $twitter     = ! empty( $instance['twitter'] ) ? $instance['twitter'] : '';
+        $facebook    = ! empty( $instance['facebook'] ) ? $instance['facebook'] : '';
+        $instagram   = ! empty( $instance['instagram'] ) ? $instance['instagram'] : '';
+        $youtube     = ! empty( $instance['youtube'] ) ? $instance['youtube'] : '';
+        $dribbble    = ! empty( $instance['dribbble'] ) ? $instance['dribbble'] : '';
+        $behance     = ! empty( $instance['behance'] ) ? $instance['behance'] : '';
+        $designation = ! empty( $instance['designation'] ) ? $instance['designation'] : '';
+        $image       = ! empty( $instance['image'] ) ? $instance['image'] : '';
+        $target      = ! empty( $instance['target'] ) ? $instance['target'] : '';
         ?>
         
         <p>
@@ -249,18 +246,18 @@ class BlossomThemes_Toolkit_Team_Member_Widget extends WP_Widget {
     public function update( $new_instance, $old_instance ) {
         $instance = array();
         
-        $instance['name']               = ! empty( $new_instance['name'] ) ? sanitize_text_field( $new_instance['name'] ) : '' ;
-        $instance['description']        = ! empty( $new_instance['description'] ) ? wp_kses_post( $new_instance['description'] ) : '';
-        $instance['designation']        = ! empty( $new_instance['designation'] ) ? esc_attr( $new_instance['designation'] ) : '';
-        $instance['target']         = ! empty( $new_instance['target'] ) ? esc_attr( $new_instance['target'] ) : '';
-        $instance['linkedin']           = ! empty( $new_instance['linkedin'] ) ? esc_url_raw( $new_instance['linkedin'] ) : '';
-        $instance['twitter']            = ! empty( $new_instance['twitter'] ) ? esc_url_raw( $new_instance['twitter'] ) : '';
-        $instance['facebook']           = ! empty( $new_instance['facebook'] ) ? esc_url_raw( $new_instance['facebook'] ) : '';
-        $instance['instagram']          = ! empty( $new_instance['instagram'] ) ? esc_url_raw( $new_instance['instagram'] ) : '';
-        $instance['youtube']            = ! empty( $new_instance['youtube'] ) ? esc_url_raw( $new_instance['youtube'] ) : '';
-        $instance['dribbble']           = ! empty( $new_instance['dribbble'] ) ? esc_url_raw( $new_instance['dribbble'] ) : '';
-        $instance['behance']            = ! empty( $new_instance['behance'] ) ? esc_url_raw( $new_instance['behance'] ) : '';
-        $instance['image']              = ! empty( $new_instance['image'] ) ? esc_attr( $new_instance['image'] ) : '';
+        $instance['name']        = ! empty( $new_instance['name'] ) ? sanitize_text_field( $new_instance['name'] ) : '' ;
+        $instance['description'] = ! empty( $new_instance['description'] ) ? wp_kses_post( $new_instance['description'] ) : '';
+        $instance['designation'] = ! empty( $new_instance['designation'] ) ? esc_attr( $new_instance['designation'] ) : '';
+        $instance['target']      = ! empty( $new_instance['target'] ) ? esc_attr( $new_instance['target'] ) : '';
+        $instance['linkedin']    = ! empty( $new_instance['linkedin'] ) ? esc_url_raw( $new_instance['linkedin'] ) : '';
+        $instance['twitter']     = ! empty( $new_instance['twitter'] ) ? esc_url_raw( $new_instance['twitter'] ) : '';
+        $instance['facebook']    = ! empty( $new_instance['facebook'] ) ? esc_url_raw( $new_instance['facebook'] ) : '';
+        $instance['instagram']   = ! empty( $new_instance['instagram'] ) ? esc_url_raw( $new_instance['instagram'] ) : '';
+        $instance['youtube']     = ! empty( $new_instance['youtube'] ) ? esc_url_raw( $new_instance['youtube'] ) : '';
+        $instance['dribbble']    = ! empty( $new_instance['dribbble'] ) ? esc_url_raw( $new_instance['dribbble'] ) : '';
+        $instance['behance']     = ! empty( $new_instance['behance'] ) ? esc_url_raw( $new_instance['behance'] ) : '';
+        $instance['image']       = ! empty( $new_instance['image'] ) ? esc_attr( $new_instance['image'] ) : '';
 
         return $instance;
     }

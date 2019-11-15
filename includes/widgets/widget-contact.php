@@ -83,56 +83,62 @@ class Bttk_Contact_Social_Links extends WP_Widget {
      */
     public function widget( $args, $instance ) {
 
-        $title           = ! empty( $instance['title'] ) ? $instance['title'] : '';        
-        $size            = isset($instance['size'])?esc_attr($instance['size']):'20';
-        $description     = ! empty( $instance['description'] ) ? $instance['description'] : '';        
-        $telephone       = ! empty( $instance['telephone'] ) ? $instance['telephone'] : '';        
-        $email           = ! empty( $instance['email'] ) ? $instance['email'] : '';        
-        $address         = ! empty( $instance['address'] ) ? $instance['address'] : '';
-        // $allowed_socicon = $this->bttk_allowed_socicons();
+        $title       = ! empty( $instance['title'] ) ? $instance['title'] : '';        
+        $size        = isset( $instance['size'] ) ? esc_attr($instance['size']) : '20';
+        $description = ! empty( $instance['description'] ) ? $instance['description'] : '';        
+        $telephone   = ! empty( $instance['telephone'] ) ? $instance['telephone'] : '';        
+        $email       = ! empty( $instance['email'] ) ? $instance['email'] : '';        
+        $address     = ! empty( $instance['address'] ) ? $instance['address'] : '';
         
         echo $args['before_widget'];
         ob_start();
         
-        if( $title ) echo $args['before_title'] . apply_filters( 'widget_title', $title, $instance, $this->id_base ) . $args['after_title']; ?>            
+        if( $title ) echo $args['before_title'] . apply_filters( 'widget_title', $title, $instance, $this->id_base ) . $args['after_title']; ?>  
+
         <div class="bttk-contact-widget-wrap contact-info">
         <?php 
-            if($description!='') echo wpautop( wp_kses_post( $description ) ); 
+            if( $description !='' ) echo wpautop( wp_kses_post( $description ) ); 
             
             if( $telephone || $email || $address ){ 
                 echo '<ul class="contact-list">';
-                if( $telephone!='' ) echo '<li><i class="fa fa-phone"></i><a href="' . esc_url( 'tel:' . preg_replace( '/\D/', '', $telephone ) ) . '">' . esc_html( $telephone ) . '</a></li>';
-                if($email!='') echo '<li><i class="fa fa-envelope"></i><a href="' . esc_url( 'mailto:' . sanitize_email( $email ) ) . '">' . esc_html( $email ) . '</a></li>';
-                if($address!='') echo '<li><i class="fa fa-map-marker"></i>' . esc_html( $address ) . '</li>';                
+                if( $telephone != '' )
+                    $telephone_class = apply_filters( 'bttk_telephone_class', '<i class="fa fa-phone"></i>' );
+                    echo '<li>'.$telephone_class.'<a href="' . esc_url( 'tel:' . preg_replace( '/\D/', '', $telephone ) ) . '">' . esc_html( $telephone ) . '</a></li>';
+                if( $email !='' ) 
+                    $email_class = apply_filters( 'bttk_email_class', '<i class="fa fa-envelope"></i>' );
+                    echo '<li>'.$email_class.'<a href="' . esc_url( 'mailto:' . sanitize_email( $email ) ) . '">' . esc_html( $email ) . '</a></li>';
+                if( $address !='' )
+                    $address_class = apply_filters( 'bttk_address_class', '<i class="fa fa-map-marker"></i>' ); 
+                    echo '<li>'.$address_class. esc_html( $address ) . '</li>';                
                 echo '</ul>';
             }
             
-            if( isset( $instance['social'] ) && !empty($instance['social']) )
+            if( isset( $instance['social'] ) && !empty( $instance['social'] ) )
             { 
                 $icons = $instance['social']; ?>                
                 <ul class="social-networks">
                     <?php
                         $arr_keys  = array_keys( $icons );
-                        foreach ($arr_keys as $key => $value)
+                        foreach ( $arr_keys as $key => $value )
                         { 
                             if ( array_key_exists( $value, $instance['social'] ) )
                             { 
-                                if(isset($instance['social'][$value]) && !empty($instance['social'][$value]))
+                                if( isset( $instance['social'][$value] ) && !empty( $instance['social'][$value] ) )
                                 {
-                                    if(!isset($instance['social_profile'][$value]) || (isset($instance['social_profile'][$value]) && $instance['social_profile'][$value] == ''))
+                                    if( !isset( $instance['social_profile'][$value] ) || ( isset( $instance['social_profile'][$value] ) && $instance['social_profile'][$value] == '' ) )
                                     {
                                         $icon = $this->bttk_get_social_icon_name( $instance['social'][$value] );
-                                        $class = ($icon == 'rss') ? 'fas fa-'.$icon : 'fab fa-'.$icon;
+                                        $class = ( $icon == 'rss' ) ? 'fas fa-'.$icon : 'fab fa-'.$icon;
                                     }
-                                    elseif(isset($instance['social_profile'][$value]) && !empty($instance['social_profile'][$value]))
+                                    elseif( isset( $instance['social_profile'][$value] ) && !empty( $instance['social_profile'][$value] ) )
                                     {
                                         $icon = $instance['social_profile'][$value] ;
-                                        $class = ($icon == 'rss') ? 'fas fa-'.$icon : 'fab fa-'.$icon;
+                                        $class = ( $icon == 'rss' ) ? 'fas fa-'.$icon : 'fab fa-'.$icon;
                                     }
                                     ?>
                                     <li class="bttk-contact-social-icon-wrap">
-                                        <a <?php if(isset($instance['target']) && $instance['target']=='1'){ echo "target=_blank"; } ?> href="<?php echo esc_url($instance['social'][$value]);?>">
-                                            <span class="bttk-contact-social-links-field-handle"><i class="<?php echo esc_attr($class);?>"></i></span>
+                                        <a <?php if( isset( $instance['target'] ) && $instance['target'] == '1' ){ echo "target=_blank"; } ?> href="<?php echo esc_url( $instance['social'][$value] );?>">
+                                            <span class="bttk-contact-social-links-field-handle"><i class="<?php echo esc_attr( $class );?>"></i></span>
                                         </a>
                                     </li>
                                 <?php
@@ -149,13 +155,6 @@ class Bttk_Contact_Social_Links extends WP_Widget {
         $html = ob_get_clean();
         echo apply_filters( 'blossom_contact_widget_filter', $html, $args, $instance );
         echo $args['after_widget'];        
-    }
-        // /**
-    //  * Get the allowed socicon lists.
-    //  * @return array
-    //  */
-    function bttk_allowed_socicons() {
-        return apply_filters( 'bttk_social_icons_allowed_socicon', array( 'modelmayhem', 'mixcloud', 'drupal', 'swarm', 'istock', 'yammer', 'ello', 'stackoverflow', 'persona', 'triplej', 'houzz', 'rss', 'paypal', 'odnoklassniki', 'airbnb', 'periscope', 'outlook', 'coderwall', 'tripadvisor', 'appnet', 'goodreads', 'tripit', 'lanyrd', 'slideshare', 'buffer', 'disqus', 'vk', 'whatsapp', 'patreon', 'storehouse', 'pocket', 'mail', 'blogger', 'technorati', 'reddit', 'dribbble', 'stumbleupon', 'digg', 'envato', 'behance', 'delicious', 'deviantart', 'forrst', 'play', 'zerply', 'wikipedia', 'apple', 'flattr', 'github', 'renren', 'friendfeed', 'newsvine', 'identica', 'bebo', 'zynga', 'steam', 'xbox', 'windows', 'qq', 'douban', 'meetup', 'playstation', 'android', 'snapchat', 'twitter', 'facebook', 'google-plus', 'pinterest', 'foursquare', 'yahoo', 'skype', 'yelp', 'feedburner', 'linkedin', 'viadeo', 'xing', 'myspace', 'soundcloud', 'spotify', 'grooveshark', 'lastfm', 'youtube', 'vimeo', 'dailymotion', 'vine', 'flickr', '500px', 'instagram', 'wordpress', 'tumblr', 'twitch', '8tracks', 'amazon', 'icq', 'smugmug', 'ravelry', 'weibo', 'baidu', 'angellist', 'ebay', 'imdb', 'stayfriends', 'residentadvisor', 'google', 'yandex', 'sharethis', 'bandcamp', 'itunes', 'deezer', 'medium', 'telegram', 'openid', 'amplement', 'viber', 'zomato', 'quora', 'draugiem', 'endomodo', 'filmweb', 'stackexchange', 'wykop', 'teamspeak', 'teamviewer', 'ventrilo', 'younow', 'raidcall', 'mumble', 'bebee', 'hitbox', 'reverbnation', 'formulr', 'battlenet', 'chrome', 'diablo', 'discord', 'issuu', 'macos', 'firefox', 'heroes', 'hearthstone', 'overwatch', 'opera', 'warcraft', 'starcraft', 'keybase', 'alliance', 'livejournal', 'googlephotos', 'horde', 'etsy', 'zapier', 'google-scholar', 'researchgate' ) );
     }
 
     /**
@@ -270,27 +269,27 @@ class Bttk_Contact_Social_Links extends WP_Widget {
 
         <ul class="bttk-contact-sortable-links" id="<?php echo esc_attr( $this->get_field_id( 'bttk-contact-social-links' ) ); ?>">
         <?php
-        if(isset($instance['social']) && !empty($instance['social']))
+        if( isset( $instance['social'] ) && !empty( $instance['social'] ) )
         {
             $icons  = $instance['social'];
             $arr_keys  = array_keys( $icons );
-            if(isset($arr_keys))
+            if( isset( $arr_keys ) )
             {
-                foreach ($arr_keys as $key => $value)
+                foreach ( $arr_keys as $key => $value )
                 { 
-                    if ( array_key_exists( $value,$instance['social'] ) )
+                    if ( array_key_exists( $value, $instance['social'] ) )
                     { 
-                        if(isset($instance['social'][$value]) && !empty($instance['social'][$value]))
+                        if( isset( $instance['social'][$value] ) && !empty( $instance['social'][$value] ) )
                         {
-                            if(!isset($instance['social_profile'][$value]) || (isset($instance['social_profile'][$value]) && $instance['social_profile'][$value] == ''))
+                            if( !isset( $instance['social_profile'][$value] ) || ( isset( $instance['social_profile'][$value] ) && $instance['social_profile'][$value] == '' ) )
                             {
                                 $icon = $this->bttk_get_social_icon_name( $instance['social'][$value] );
-                                $class = ($icon == 'rss') ? 'fas fa-'.$icon : 'fab fa-'.$icon;
+                                $class = ( $icon == 'rss' ) ? 'fas fa-'.$icon : 'fab fa-'.$icon;
                             }
-                            elseif(isset($instance['social_profile'][$value]) && !empty($instance['social_profile'][$value]))
+                            elseif( isset( $instance['social_profile'][$value] ) && !empty( $instance['social_profile'][$value] ) )
                             {
                                 $icon = $instance['social_profile'][$value] ;
-                                $class = ($icon == 'rss') ? 'fas fa-'.$icon : 'fab fa-'.$icon;
+                                $class = ( $icon == 'rss' ) ? 'fas fa-'.$icon : 'fab fa-'.$icon;
                             }
                             ?>
                                 <li class="bttk-contact-social-icon-wrap" data-id="<?php echo $value;?>">
@@ -332,22 +331,22 @@ class Bttk_Contact_Social_Links extends WP_Widget {
      * @return array Updated safe values to be saved.
      */
     public function update( $new_instance, $old_instance ) {
-        $instance                = array();
+        $instance = array();
         $instance['title']       = ! empty( $new_instance['title'] ) ? sanitize_text_field( $new_instance['title'] ) : '';
-        $instance['target']      = $new_instance['target'];
-        $instance['size']        = $new_instance['size'];
-        $instance['description'] = ! empty( $new_instance['description'] ) ? $new_instance['description'] : '';        
-        $instance['telephone']   = ! empty( $new_instance['telephone'] ) ? $new_instance['telephone'] : '';        
-        $instance['email']       = ! empty( $new_instance['email'] ) ? $new_instance['email'] : '';        
-        $instance['address']     = ! empty( $new_instance['address'] ) ? $new_instance['address'] : '';
+        $instance['target']      = ! empty( $new_instance['target'] ) ? esc_attr( $new_instance['target'] ) : '';
+        $instance['size']        = ! empty( $new_instance['size'] ) ? esc_attr( $new_instance['size'] ) : '';
+        $instance['description'] = ! empty( $new_instance['description'] ) ? wp_kses_post( $new_instance['description'] ) : '';        
+        $instance['telephone']   = ! empty( $new_instance['telephone'] ) ? esc_attr( $new_instance['telephone'] ) : '';        
+        $instance['email']       = ! empty( $new_instance['email'] ) ? esc_attr( $new_instance['email'] ) : '';        
+        $instance['address']     = ! empty( $new_instance['address'] ) ? esc_attr( $new_instance['address'] ) : '';
         
-        if(isset($new_instance['social_profile']) && !empty($new_instance['social_profile']))
+        if( isset( $new_instance['social_profile'] ) && !empty( $new_instance['social_profile'] ) )
         {
             $arr_keys  = array_keys( $new_instance['social_profile'] );
                     
-            foreach ($arr_keys as $key => $value)
+            foreach ( $arr_keys as $key => $value )
             { 
-                if ( array_key_exists( $value,$new_instance['social_profile'] ) )
+                if ( array_key_exists( $value, $new_instance['social_profile'] ) )
                 { 
                     
                     $instance['social_profile'][$value] =  $new_instance['social_profile'][$value];
@@ -356,13 +355,13 @@ class Bttk_Contact_Social_Links extends WP_Widget {
             }
         }
 
-        if(isset($new_instance['social']) && !empty($new_instance['social']))
+        if( isset( $new_instance['social'] ) && !empty( $new_instance['social'] ) )
         {
             $arr_keys  = array_keys( $new_instance['social'] );
                     
-            foreach ($arr_keys as $key => $value)
+            foreach ( $arr_keys as $key => $value )
             { 
-                if ( array_key_exists( $value,$new_instance['social'] ) )
+                if ( array_key_exists( $value, $new_instance['social'] ) )
                 { 
                     
                     $instance['social'][$value] =  $new_instance['social'][$value];

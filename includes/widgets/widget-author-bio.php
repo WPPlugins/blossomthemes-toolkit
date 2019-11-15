@@ -35,14 +35,6 @@ class Bttk_Author_Bio extends WP_Widget {
 		);
 	}
 
-	        // /**
-    //  * Get the allowed socicon lists.
-    //  * @return array
-    //  */
-    function bttk_allowed_socicons() {
-        return apply_filters( 'bttk_social_icons_allowed_socicon', array( 'modelmayhem', 'mixcloud', 'drupal', 'swarm', 'istock', 'yammer', 'ello', 'stackoverflow', 'persona', 'triplej', 'houzz', 'rss', 'paypal', 'odnoklassniki', 'airbnb', 'periscope', 'outlook', 'coderwall', 'tripadvisor', 'appnet', 'goodreads', 'tripit', 'lanyrd', 'slideshare', 'buffer', 'disqus', 'vk', 'whatsapp', 'patreon', 'storehouse', 'pocket', 'mail', 'blogger', 'technorati', 'reddit', 'dribbble', 'stumbleupon', 'digg', 'envato', 'behance', 'delicious', 'deviantart', 'forrst', 'play', 'zerply', 'wikipedia', 'apple', 'flattr', 'github', 'renren', 'friendfeed', 'newsvine', 'identica', 'bebo', 'zynga', 'steam', 'xbox', 'windows', 'qq', 'douban', 'meetup', 'playstation', 'android', 'snapchat', 'twitter', 'facebook', 'google-plus', 'pinterest', 'foursquare', 'yahoo', 'skype', 'yelp', 'feedburner', 'linkedin', 'viadeo', 'xing', 'myspace', 'soundcloud', 'spotify', 'grooveshark', 'lastfm', 'youtube', 'vimeo', 'dailymotion', 'vine', 'flickr', '500px', 'instagram', 'wordpress', 'tumblr', 'twitch', '8tracks', 'amazon', 'icq', 'smugmug', 'ravelry', 'weibo', 'baidu', 'angellist', 'ebay', 'imdb', 'stayfriends', 'residentadvisor', 'google', 'yandex', 'sharethis', 'bandcamp', 'itunes', 'deezer', 'medium', 'telegram', 'openid', 'amplement', 'viber', 'zomato', 'quora', 'draugiem', 'endomodo', 'filmweb', 'stackexchange', 'wykop', 'teamspeak', 'teamviewer', 'ventrilo', 'younow', 'raidcall', 'mumble', 'bebee', 'hitbox', 'reverbnation', 'formulr', 'battlenet', 'chrome', 'diablo', 'discord', 'issuu', 'macos', 'firefox', 'heroes', 'hearthstone', 'overwatch', 'opera', 'warcraft', 'starcraft', 'keybase', 'alliance', 'livejournal', 'googlephotos', 'horde', 'etsy', 'zapier', 'google-scholar', 'researchgate' ) );
-    }
-
     /**
      * Get the icon from supported URL lists.
      * @return array
@@ -154,18 +146,16 @@ class Bttk_Author_Bio extends WP_Widget {
             $author_image_id = $obj->bttk_get_attachment_id( $author_image );
         }        
         
-        // $socicon          = ! empty( $instance['socicon'] ) ? $instance['socicon'] : '';   
+        // $socicon       = ! empty( $instance['socicon'] ) ? $instance['socicon'] : '';   
         $option           = ! empty( $instance['author-image-option'] ) ? $instance['author-image-option'] : 'gravatar';
         $signature_option = ! empty( $instance['author-signature-option'] ) ? $instance['author-signature-option'] : 'text';
 
         
-        if( $attachment_id )
-        {
+        if( $attachment_id ){
             $author_bio_img_size = apply_filters('author_bio_img_size','medium');
         }
 
-        if( $author_image_id )
-        {
+        if( $author_image_id ){
             $author_img_size = apply_filters('author_bio_img_size','medium');
         }
                 
@@ -177,57 +167,57 @@ class Bttk_Author_Bio extends WP_Widget {
         <div class="bttk-author-bio-holder">
             <div class="image-holder">
                 <?php 
-                if($option=='gravatar'){ 
+                if( $option == 'gravatar' ){ 
                     echo get_avatar( $email, 300 ); 
                 }
-                elseif($option=='photo' && !empty($author_image_id)){ 
-                    echo wp_get_attachment_image( $author_image_id, $author_img_size, false, 
-                                        array( 'alt' => esc_attr( $name ))); 
+                elseif( $option == 'photo' && $author_image_id != '' ){ 
+                    echo wp_get_attachment_image( $author_image_id, $author_img_size, false, array( 'alt' => esc_attr( $name ))); 
                 }
                 ?>
             </div> 
             <div class="text-holder">
-                <div class="title-holder"><?php echo esc_html($name); ?></div> 
+                <div class="title-holder"><?php echo esc_html( $name ); ?></div> 
                 <div class="author-bio-content">
                     <?php echo wpautop( wp_kses_post( $content ) ); ?>
                 </div>
                 <?php
-                if( $signature_option == 'photo' && !empty($attachment_id)){ ?>
+                if( $signature_option == 'photo' && $attachment_id != '' ){ ?>
                     <div class="signature-holder">
-                        <?php echo wp_get_attachment_image( $attachment_id, $author_bio_img_size, false, 
-                                        array( 'alt' => esc_html( $title ))); ?>
+                        <?php echo wp_get_attachment_image( $attachment_id, $author_bio_img_size, false, array( 'alt' => esc_html( $title ))); ?>
                     </div>
-                <?php } else{ echo '<div class="text-signature">'.esc_html($signaturetext).'</div>';}?>                
+                <?php }
+                else{ echo '<div class="text-signature">'.esc_html( $signaturetext ).'</div>';}?>                
                 <?php if( $link && $label ){ ?>
-                <a <?php if(isset($instance['target']) && $instance['target']=='1'){ echo "target=_blank"; } ?> href="<?php echo esc_url( $link ); ?>" class="readmore"><?php echo esc_html( $label );?></a>
+                    <a <?php if( isset( $instance['target'] ) && $instance['target']=='1' ){ echo "target=_blank"; } ?> href="<?php echo esc_url( $link ); ?>" class="readmore"><?php echo esc_html( $label );?></a>
                 <?php } ?>
+
     	        <div class="author-bio-socicons">
                     <?php
-                    if( isset( $instance['socicon'] ) && !empty($instance['socicon']) ): 
+                    if( isset( $instance['socicon'] ) && !empty( $instance['socicon'] ) ): 
                         $icons = $instance['socicon']; ?>
                         <ul class="author-socicons">
         	        	<?php
                         $arr_keys  = array_keys( $icons );
-                        foreach ($arr_keys as $key => $value)
+                        foreach ( $arr_keys as $key => $value )
                         {
-                            if ( array_key_exists( $value,$instance['socicon'] ) )
+                            if ( array_key_exists( $value, $instance['socicon'] ) )
                             {
-                                if(isset($instance['socicon'][$value]) && !empty($instance['socicon'][$value]))
+                                if( isset( $instance['socicon'][$value] ) && !empty( $instance['socicon'][$value] ) )
                                 {       
-                                    if(!isset($instance['socicon_profile'][$value]) || (isset($instance['socicon_profile'][$value]) && $instance['socicon_profile'][$value] == ''))
+                                    if( !isset( $instance['socicon_profile'][$value] ) || ( isset( $instance['socicon_profile'][$value] ) && $instance['socicon_profile'][$value] == '') )
                                     {
                                         $icon = $this->bttk_get_social_icon_name( $instance['socicon'][$value] );
-                                        $class = ($icon == 'rss') ? 'fas fa-'.$icon : 'fab fa-'.$icon;
+                                        $class = ( $icon == 'rss' ) ? 'fas fa-'.$icon : 'fab fa-'.$icon;
                                     }
-                                    elseif(isset($instance['socicon_profile'][$value]) && !empty($instance['socicon_profile'][$value]))
+                                    elseif( isset( $instance['socicon_profile'][$value] ) && !empty( $instance['socicon_profile'][$value] ))
                                     {
                                         $icon = $instance['socicon_profile'][$value] ;
-                                        $class = ($icon == 'rss') ? 'fas fa-'.$icon : 'fab fa-'.$icon;
+                                        $class = ( $icon == 'rss' ) ? 'fas fa-'.$icon : 'fab fa-'.$icon;
                                     }
                                     ?>
                 		            <li class="social-share-list">
-                		                <a <?php if(isset($instance['target']) && $instance['target']=='1'){ echo "target=_blank"; } ?> href="<?php echo esc_url($instance['socicon'][$value]);?>">
-                                            <i class="<?php echo esc_attr($class);?>"></i>
+                		                <a <?php if( isset( $instance['target'] ) && $instance['target'] == '1' ){ echo "target=_blank"; } ?> href="<?php echo esc_url( $instance['socicon'][$value] );?>">
+                                            <i class="<?php echo esc_attr( $class );?>"></i>
                                         </a>
                 		                
                 		            </li>
@@ -257,18 +247,19 @@ class Bttk_Author_Bio extends WP_Widget {
      */
     public function form( $instance ) {
         $obj = new BlossomThemes_Toolkit_Functions();
-        $email = get_option('admin_email');
-        $title   = ! empty( $instance['title'] ) ? $instance['title'] : '';
-        $name   = ! empty( $instance['name'] ) ? $instance['name'] : '';
-        $email   = ! empty( $instance['email'] ) ? $instance['email'] : $email;
-        $content = ! empty( $instance['content'] ) ? $instance['content'] : '';
-        $image   = ! empty( $instance['image'] ) ? $instance['image'] : '';
-        $author_image   = ! empty( $instance['author-image'] ) ? $instance['author-image'] : '';
-        $label   = ! empty( $instance['label'] ) ? $instance['label'] : '';
-        $link    = ! empty( $instance['link'] ) ? $instance['link'] : '';
+
+        $email            = get_option('admin_email');
+        $title            = ! empty( $instance['title'] ) ? $instance['title'] : '';
+        $name             = ! empty( $instance['name'] ) ? $instance['name'] : '';
+        $email            = ! empty( $instance['email'] ) ? $instance['email'] : $email;
+        $content          = ! empty( $instance['content'] ) ? $instance['content'] : '';
+        $image            = ! empty( $instance['image'] ) ? $instance['image'] : '';
+        $author_image     = ! empty( $instance['author-image'] ) ? $instance['author-image'] : '';
+        $label            = ! empty( $instance['label'] ) ? $instance['label'] : '';
+        $link             = ! empty( $instance['link'] ) ? $instance['link'] : '';
         $signaturetext    = ! empty( $instance['signature-text'] ) ? $instance['signature-text'] : '';
-        // $socicon    = ! empty( $instance['socicon'] ) ? $instance['socicon'] : ''; 
-        $option    = ! empty( $instance['author-image-option'] ) ? $instance['author-image-option'] : 'gravatar';
+        // $socicon       = ! empty( $instance['socicon'] ) ? $instance['socicon'] : ''; 
+        $option           = ! empty( $instance['author-image-option'] ) ? $instance['author-image-option'] : 'gravatar';
         $signature_option = ! empty( $instance['author-signature-option'] ) ? $instance['author-signature-option'] : 'text';
         echo 
         '<script>
@@ -407,33 +398,33 @@ class Bttk_Author_Bio extends WP_Widget {
 
         <ul class="bttk-sortable-icons" id="<?php echo esc_attr( $this->get_field_id( 'bttk-social-icons' ) ); ?>">
 		<?php
-		if(isset($instance['socicon']))
+		if(isset( $instance['socicon'] ))
         {    
             $icons  = $instance['socicon'];
             $arr_keys  = array_keys( $icons );
 
-            if(isset($arr_keys))
+            if(isset( $arr_keys ))
             {
-                foreach ($arr_keys as $key => $value)
+                foreach ( $arr_keys as $key => $value )
                 { 
                     if ( array_key_exists( $value, $instance['socicon'] ) )
                     { 
-                        if(isset($instance['socicon'][$value]) && !empty($instance['socicon'][$value]))
+                        if(isset( $instance['socicon'][$value] ) && !empty( $instance['socicon'][$value] ))
                         {
-                            if(!isset($instance['socicon_profile'][$value]) || (isset($instance['socicon_profile'][$value]) && $instance['socicon_profile'][$value] == ''))
+                            if(!isset( $instance['socicon_profile'][$value] ) || (isset( $instance['socicon_profile'][$value] ) && $instance['socicon_profile'][$value] == ''))
                             {
                                 $icon = $this->bttk_get_social_icon_name( $instance['socicon'][$value] );
-                                $class = ($icon == 'rss') ? 'fas fa-'.$icon : 'fab fa-'.$icon;
+                                $class = ( $icon == 'rss' ) ? 'fas fa-'.$icon : 'fab fa-'.$icon;
                             }
-                            elseif(isset($instance['socicon_profile'][$value]) && !empty($instance['socicon_profile'][$value]))
+                            elseif( isset( $instance['socicon_profile'][$value] ) && !empty( $instance['socicon_profile'][$value] ) )
                             {
                                 $icon = $instance['socicon_profile'][$value] ;
-                                $class = ($icon == 'rss') ? 'fas fa-'.$icon : 'fab fa-'.$icon;
+                                $class = ( $icon == 'rss' ) ? 'fas fa-'.$icon : 'fab fa-'.$icon;
                             }
                             ?>
         		            <li class="social-share-list" data-id="<?php echo $value;?>">
         		                <span class="bttk-social-icons-sortable-handle"></span>
-        		                <span class="bttk-social-icons-field-handle"><i class="<?php echo esc_attr($class);?>"></i></span>
+        		                <span class="bttk-social-icons-field-handle"><i class="<?php echo esc_attr( $class );?>"></i></span>
                                 <label for="<?php echo esc_attr( $this->get_field_name( 'socicon_profile['.$value.']' ) ); ?>"><?php esc_html_e( 'Social Icon', 'blossomthemes-toolkit' ); ?></label>
                                 <span class="example-text">Example: facebook</span>
         		                <input class="user-social-profile" id="<?php echo esc_attr( $this->get_field_id( 'socicon_profile['.$value.']' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'socicon_profile['.$value.']' ) ); ?>" type="text" value="<?php echo esc_attr($icon);?>" />
@@ -469,28 +460,29 @@ class Bttk_Author_Bio extends WP_Widget {
 	public function update( $new_instance, $old_instance ) {
         $instance = array();
         $email = get_option('admin_email');
-        $instance['title']   = ! empty( $new_instance['title'] ) ? sanitize_text_field( $new_instance['title'] ) : '';
-        $instance['target']      = $new_instance['target'];
-        $instance['name']   = ! empty( $new_instance['name'] ) ? sanitize_text_field( $new_instance['name'] ) : '';
-        $instance['email']   = ! empty( $new_instance['email'] ) ? sanitize_text_field( $new_instance['email'] ) : $email;
-        $instance['content'] = ! empty( $new_instance['content'] ) ? wp_kses_post( $new_instance['content'] ) : '';
-        $instance['image']   = ! empty( $new_instance['image'] ) ? esc_attr( $new_instance['image'] ) : '';
+
+        $instance['title']          = ! empty( $new_instance['title'] ) ? sanitize_text_field( $new_instance['title'] ) : '';
+        $instance['target']         = $new_instance['target'];
+        $instance['name']           = ! empty( $new_instance['name'] ) ? sanitize_text_field( $new_instance['name'] ) : '';
+        $instance['email']          = ! empty( $new_instance['email'] ) ? sanitize_text_field( $new_instance['email'] ) : $email;
+        $instance['content']        = ! empty( $new_instance['content'] ) ? wp_kses_post( $new_instance['content'] ) : '';
+        $instance['image']          = ! empty( $new_instance['image'] ) ? esc_attr( $new_instance['image'] ) : '';
         $instance['author-image']   = ! empty( $new_instance['author-image'] ) ? esc_attr( $new_instance['author-image'] ) : '';
-        $instance['label']   = ! empty( $new_instance['label'] ) ? sanitize_text_field( $new_instance['label'] ) : '';
-        $instance['link']    = ! empty( $new_instance['link'] ) ? esc_url_raw( $new_instance['link'] ) : '';
-        $instance['signature-text']       = ! empty( $new_instance['signature-text'] ) ? $new_instance['signature-text'] : '';
-        // $instance['socicon']    = ! empty( $new_instance['socicon'] ) ? $new_instance['socicon'] : '';
-        // $instance['socicon_profile']    = ! empty( $new_instance['socicon_profile'] ) ? $new_instance['socicon_profile'] : '';
-        $instance['author-image-option'] = ! empty( $new_instance['author-image-option'] ) ? $new_instance['author-image-option'] : 'gravatar';
+        $instance['label']          = ! empty( $new_instance['label'] ) ? sanitize_text_field( $new_instance['label'] ) : '';
+        $instance['link']           = ! empty( $new_instance['link'] ) ? esc_url_raw( $new_instance['link'] ) : '';
+        $instance['signature-text'] = ! empty( $new_instance['signature-text'] ) ? sanitize_text_field( $new_instance['signature-text'] ) : '';
+        // $instance['socicon']              = ! empty( $new_instance['socicon'] ) ? $new_instance['socicon'] : '';
+        // $instance['socicon_profile']      = ! empty( $new_instance['socicon_profile'] ) ? $new_instance['socicon_profile'] : '';
+        $instance['author-image-option']     = ! empty( $new_instance['author-image-option'] ) ? $new_instance['author-image-option'] : 'gravatar';
         $instance['author-signature-option'] = ! empty( $new_instance['author-signature-option'] ) ? $new_instance['author-signature-option'] : 'text';
 
-        if(isset($new_instance['socicon_profile']) && !empty($new_instance['socicon_profile']))
+        if(isset( $new_instance['socicon_profile'] ) && !empty( $new_instance['socicon_profile'] ))
         {
             $arr_keys  = array_keys( $new_instance['socicon_profile'] );
                     
-            foreach ($arr_keys as $key => $value)
+            foreach ( $arr_keys as $key => $value )
             { 
-                if ( array_key_exists( $value,$new_instance['socicon_profile'] ) )
+                if ( array_key_exists( $value, $new_instance['socicon_profile'] ) )
                 { 
                     
                     $instance['socicon_profile'][$value] =  $new_instance['socicon_profile'][$value];
@@ -499,13 +491,13 @@ class Bttk_Author_Bio extends WP_Widget {
             }
         }
 
-        if(isset($new_instance['socicon']) && !empty($new_instance['socicon']))
+        if( isset( $new_instance['socicon'] ) && !empty( $new_instance['socicon'] ) )
         {
             $arr_keys  = array_keys( $new_instance['socicon'] );
                     
-            foreach ($arr_keys as $key => $value)
+            foreach ( $arr_keys as $key => $value )
             { 
-                if ( array_key_exists( $value,$new_instance['socicon'] ) )
+                if ( array_key_exists( $value, $new_instance['socicon'] ) )
                 { 
                     
                     $instance['socicon'][$value] =  $new_instance['socicon'][$value];

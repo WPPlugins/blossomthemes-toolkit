@@ -195,15 +195,17 @@ class BlossomTheme_Featured_Page_Widget extends WP_Widget {
         <?php
         echo 
         '<script>
-        $(".full-content").on("change", function(e) {
-            var checked = $(this).is(":checked");
-            if( checked )
-            {
-                $(this).parent().parent().siblings(".read-more").hide();
-            }
-            else{
-                $(this).parent().parent().siblings(".read-more").show();
-            }
+        jQuery(document).ready(function($){
+            $(".full-content").on("change", function(e) {
+                var checked = $(this).is(":checked");
+                if( checked )
+                {
+                    $(this).parent().parent().siblings(".read-more").hide();
+                }
+                else{
+                    $(this).parent().parent().siblings(".read-more").show();
+                }
+            });
         });
         </script>'; 
     }
@@ -220,11 +222,11 @@ class BlossomTheme_Featured_Page_Widget extends WP_Widget {
      */
     public function update( $new_instance, $old_instance ) {
         $instance = array();
-        $instance['title']             = !empty( $new_instance['title'] ) ? $new_instance['title'] : '';
-        $instance['show_page_title']   = !empty( $new_instance['show_page_title'] ) ? $new_instance['show_page_title'] : '' ;
-        $instance['show_page_content'] = !empty( $new_instance['show_page_content'] ) ? $new_instance['show_page_content'] : '' ;
-        $instance['show_readmore']     = !empty( $new_instance['show_readmore'] ) ? $new_instance['show_readmore'] : '' ;
-        $instance['image_alignment']   = !empty( $new_instance['image_alignment'] ) ? $new_instance['image_alignment'] : 1 ;
+        $instance['title']             = ! empty( $new_instance['title'] ) ? sanitize_text_field( $new_instance['title'] ) : '';
+        $instance['show_page_title']   = ! empty( $new_instance['show_page_title'] ) ? absint( $new_instance['show_page_title'] ) : '' ;
+        $instance['show_page_content'] = ! empty( $new_instance['show_page_content'] ) ? absint( $new_instance['show_page_content'] ) : '' ;
+        $instance['show_readmore']     = ! empty( $new_instance['show_readmore'] ) ? absint( $new_instance['show_readmore'] ) : '' ;
+        $instance['image_alignment']   = ! empty( $new_instance['image_alignment'] ) ? absint( $new_instance['image_alignment'] ) : 1 ;
         $instance['readmore']          = ! empty( $new_instance['readmore'] ) ? sanitize_text_field( $new_instance['readmore'] ) : __( 'Read More', 'blossomthemes-toolkit' );
         $instance['page_list']         = ! empty( $new_instance['page_list'] ) ? absint( $new_instance['page_list'] ) : 1;
         $instance['show_feat_img']     = ! empty( $new_instance['show_feat_img'] ) ? absint( $new_instance['show_feat_img'] ) : '';

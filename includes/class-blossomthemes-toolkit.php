@@ -223,11 +223,6 @@ class Blossomthemes_Toolkit {
 		require_once BTTK_BASE_PATH . '/includes/widgets/widget-icon-text.php';
 
 		/**
-		 * Faqs Widget.
-		 */
-		// require_once BTTK_BASE_PATH . '/includes/widgets/widget-faqs.php';
-
-		/**
 		 * Contact Widget.
 		 */
 		require_once BTTK_BASE_PATH . '/includes/widgets/widget-contact.php';
@@ -274,6 +269,8 @@ class Blossomthemes_Toolkit {
 
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
 		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
+		$this->loader->add_action( 'elementor/editor/before_enqueue_scripts', $plugin_admin, 'enqueue_scripts' ); //hooked for elementor
+		$this->loader->add_action( 'elementor/editor/before_enqueue_scripts', $plugin_admin, 'enqueue_styles' ); //hooked for elementor
 		$this->loader->add_action( 'admin_print_footer_scripts', $plugin_admin, 'bttk_icon_list_enqueue' );
 		$this->loader->add_action( 'category_add_form_fields', $plugin_admin, 'bttk_add_category_image' );
 	    $this->loader->add_action( 'created_category', $plugin_admin, 'bttk_save_category_image' );

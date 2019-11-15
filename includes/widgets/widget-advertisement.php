@@ -37,12 +37,13 @@ class Bttk_Advertisement_Widget extends WP_Widget {
      */
     public function widget( $args, $instance ) {
         
-        $obj = new BlossomThemes_Toolkit_Functions();
-        $title   = ! empty( $instance['title'] ) ? $instance['title'] : '' ;		
-        $image   = ! empty( $instance['image'] ) ? $instance['image'] : '';
-        $code   = ! empty( $instance['code'] ) ? $instance['code'] : '';
-        $link   = ! empty( $instance['link'] ) ? $instance['link'] : '';
-        $ad_option  = ! empty( $instance['advertisement-option'] ) ? $instance['advertisement-option'] : 'photo';
+        $obj       = new BlossomThemes_Toolkit_Functions();
+        $title     = ! empty( $instance['title'] ) ? $instance['title'] : '' ;		
+        $image     = ! empty( $instance['image'] ) ? $instance['image'] : '';
+        $code      = ! empty( $instance['code'] ) ? $instance['code'] : '';
+        $link      = ! empty( $instance['link'] ) ? $instance['link'] : '';
+        $ad_option = ! empty( $instance['advertisement-option'] ) ? $instance['advertisement-option'] : 'photo';
+
         if( $image ){
             $attachment_id = $image;
             if ( !filter_var( $image, FILTER_VALIDATE_URL ) === false ) {
@@ -67,21 +68,22 @@ class Bttk_Advertisement_Widget extends WP_Widget {
                         <div class="icon-holder">
                             <?php
                             $target = 'target="_blank"';
-                            if( isset($instance['target']) && $instance['target']!='' )
-                            {
+                            if( isset( $instance['target'] ) && $instance['target'] !='' ){
                                 $target = 'target="_self"';
                             }
-                            if( isset( $link ) && $link!='' ){
-                                echo '<a href="'.esc_url($link).'" '.$target.'>'?>
-                            <?php } 
+
+                            if( isset( $link ) && $link != '' ){
+                                echo '<a href="'.esc_url( $link ).'" '.$target.'>'?>
+                            <?php }
+
                             echo wp_get_attachment_image( $attachment_id, $icon_img_size, false, 
                                         array( 'alt' => esc_html( $title )));
-                            if( isset( $link ) && $link!='' ){
-                                echo '</a>'; 
-                            } ?>
+
+                            if( isset( $link ) && $link != '' ){ echo '</a>'; } ?>
+
                         </div>
                     <?php } else{ 
-                            echo html_entity_decode($code); 
+                            echo html_entity_decode( $code ); 
                         }	               
                     ?>                
         
@@ -102,13 +104,13 @@ class Bttk_Advertisement_Widget extends WP_Widget {
 	 */
 	public function form( $instance ) {
         
-        $obj        = new BlossomThemes_Toolkit_Functions();
-        $title      = ! empty( $instance['title'] ) ? $instance['title'] : '' ;		
-        $image      = ! empty( $instance['image'] ) ? $instance['image'] : '';
-        $link       = ! empty( $instance['link'] ) ? $instance['link'] : '';
-        $code       = ! empty( $instance['code'] ) ? $instance['code'] : '';
+        $obj       = new BlossomThemes_Toolkit_Functions();
+        $title     = ! empty( $instance['title'] ) ? $instance['title'] : '' ;		
+        $image     = ! empty( $instance['image'] ) ? $instance['image'] : '';
+        $link      = ! empty( $instance['link'] ) ? $instance['link'] : '';
+        $code      = ! empty( $instance['code'] ) ? $instance['code'] : '';
         $target    = ! empty( $instance['target'] ) ? $instance['target'] : '';
-        $ad_option  = ! empty( $instance['advertisement-option'] ) ? $instance['advertisement-option'] : 'photo';
+        $ad_option = ! empty( $instance['advertisement-option'] ) ? $instance['advertisement-option'] : 'photo';
         ?>
 		
         <p>
@@ -194,12 +196,13 @@ class Bttk_Advertisement_Widget extends WP_Widget {
 	public function update( $new_instance, $old_instance ) {
 		$instance = array();
 		
-        $instance['title']                 = ! empty( $new_instance['title'] ) ? sanitize_text_field( $new_instance['title'] ) : '' ;
-        $instance['image']                 = ! empty( $new_instance['image'] ) ? esc_attr( $new_instance['image'] ) : '';
-        $instance['link']                  = ! empty( $new_instance['link'] ) ? esc_attr( $new_instance['link'] ) : '';
-        $instance['code']                  = ! empty( $new_instance['code'] ) ? esc_attr( $new_instance['code'] ) : '';
-        $instance['advertisement-option']  = ! empty( $new_instance['advertisement-option'] ) ? esc_attr($new_instance['advertisement-option']) : 'photo';
-        $instance['target']                  = ! empty( $new_instance['target'] ) ? esc_attr( $new_instance['target'] ) : '';
+        $instance['title']                = ! empty( $new_instance['title'] ) ? sanitize_text_field( $new_instance['title'] ) : '' ;
+        $instance['image']                = ! empty( $new_instance['image'] ) ? esc_attr( $new_instance['image'] ) : '';
+        $instance['link']                 = ! empty( $new_instance['link'] ) ? esc_attr( $new_instance['link'] ) : '';
+        $instance['code']                 = ! empty( $new_instance['code'] ) ? esc_attr( $new_instance['code'] ) : '';
+        $instance['advertisement-option'] = ! empty( $new_instance['advertisement-option'] ) ? esc_attr($new_instance['advertisement-option']) : 'photo';
+        $instance['target']               = ! empty( $new_instance['target'] ) ? esc_attr( $new_instance['target'] ) : '';
+
         return $instance;
 	}
     

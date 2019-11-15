@@ -68,6 +68,7 @@ get_header();
     		    <?php
             }
         }
+        wp_reset_postdata();
         ?>				
 	</div><!-- .portfolio-img-holder -->
     <?php } ?>

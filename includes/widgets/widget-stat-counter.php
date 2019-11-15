@@ -52,7 +52,6 @@ class BlossomThemes_Toolkit_Stat_Counter_Widget extends WP_Widget {
         echo $args['before_widget'];
         ob_start(); 
         $ran = rand(1,1000); $ran++;
-        ob_start();
         ?>
         <div class="col">
             <div class="blossomthemes-sc-holder">
@@ -68,8 +67,8 @@ class BlossomThemes_Toolkit_Stat_Counter_Widget extends WP_Widget {
                 
                 if( $counter ) { 
                     $delay = ($ran/1000)*100; ?>
-                    <div class="hs-counter<?php echo $ran;?> hs-counter wow fadeInDown" data-wow-duration="<?php echo $delay/100; echo 's';?>">
-                        <div class="hs-counter-count<?php echo $ran;?> odometer odometer<?php echo $ran;?>" data-count="<?php echo abs(intval($counter)); ?>">0</div>
+                    <div class="hs-counter<?php echo esc_attr( absint( $ran ) );?> hs-counter wow fadeInDown" data-wow-duration="<?php echo $delay/100; echo 's';?>">
+                        <div class="hs-counter-count<?php echo esc_attr( absint( $ran ) );?> odometer odometer<?php echo esc_attr( absint( $ran ) );?>" data-count="<?php echo abs(intval($counter)); ?>">0</div>
                     </div>
                     <?php 
                 } 
@@ -82,9 +81,9 @@ class BlossomThemes_Toolkit_Stat_Counter_Widget extends WP_Widget {
          
         echo '<script>
         jQuery( document ).ready(function($) {
-            $(".odometer'.$ran.'").waypoint(function() {
+            $(".odometer'.esc_attr( absint( $ran ) ).'").waypoint(function() {
                setTimeout(function() {
-                  $(".odometer'.$ran.'").html($(".odometer'.$ran.'").data("count"));
+                  $(".odometer'.esc_attr( absint( $ran ) ).'").html($(".odometer'.esc_attr( absint( $ran ) ).'").data("count"));
                 }, 500);
               }, {
                 offset: 800,
@@ -94,7 +93,7 @@ class BlossomThemes_Toolkit_Stat_Counter_Widget extends WP_Widget {
 
         if( ! $show_comma ){
             echo '<style>
-            .widget_blossomthemes_stat_counter_widget .blossomthemes-sc-holder .hs-counter-count' . $ran . ' span.odometer-formatting-mark{
+            .widget_blossomthemes_stat_counter_widget .blossomthemes-sc-holder .hs-counter-count' . esc_attr( absint( $ran ) ) . ' span.odometer-formatting-mark{
                 display:none;
             }
             </style>';

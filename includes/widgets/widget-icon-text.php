@@ -45,8 +45,7 @@ class BlossomThemes_Toolkit_Icon_Text_Widget extends WP_Widget {
         $link      = ! empty( $instance['link'] ) ? $instance['link'] : '';
         $more_text = ! empty( $instance['more_text'] ) ? $instance['more_text'] : '';
         $target = 'target="_blank"';
-        if( isset($instance['target']) && $instance['target']!='' )
-        {
+        if( isset($instance['target']) && $instance['target']!='' ){
             $target = 'target="_self"';
         }
 
@@ -62,7 +61,6 @@ class BlossomThemes_Toolkit_Icon_Text_Widget extends WP_Widget {
         echo $args['before_widget'];
         ob_start(); 
         ?>
-        
             <div class="rtc-itw-holder">
                 <div class="rtc-itw-inner-holder">
                     <div class="text-holder">
@@ -76,8 +74,7 @@ class BlossomThemes_Toolkit_Icon_Text_Widget extends WP_Widget {
                     </div>
                     <?php if( $image ){ ?>
                         <div class="icon-holder">
-                            <?php echo wp_get_attachment_image( $attachment_id, $icon_img_size, false, 
-                                        array( 'alt' => esc_attr( $title )));?>
+                            <?php echo wp_get_attachment_image( $attachment_id, $icon_img_size, false, array( 'alt' => esc_attr( $title )));?>
                         </div>
                     <?php }elseif( $icon ){ ?>
                         <div class="icon-holder">

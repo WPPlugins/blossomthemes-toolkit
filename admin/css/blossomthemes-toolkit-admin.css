@@ -30,7 +30,7 @@
 }
 
 .image-text-widget-wrap{
-  padding: 10px;
+  padding: 10px 25px;
   margin-bottom: 20px;
   border: 1px solid #eee;
   box-shadow: 1px 1px rgba(0,0,0,0.2);
@@ -142,7 +142,8 @@ span.del-user-social-links:hover, .del-bttk-icon:hover{
 .bttk-social-icons-sortable-handle:after, 
 .btab-social-links-sortable-handle:after, 
 .btab-contact-social-links-sortable-handle:after, 
-.widget-client-logo-repeater .link-image-repeat::before {
+.widget-client-logo-repeater .link-image-repeat::before,
+.bttk-img-text-outer .image-text-widget-wrap::before {
     content: "Ξ";
     right: 0;
     position: absolute;
@@ -490,7 +491,8 @@ input[type="checkbox"] + label {
 .bttk-social-icon-wrap .btab-social-links-sortable-handle:after, 
 .bttk-contact-social-icon-wrap .btab-contact-social-links-sortable-handle::after, 
 .social-share-list .bttk-social-icons-sortable-handle:after, 
-.widget-client-logo-repeater .link-image-repeat::before {
+.widget-client-logo-repeater .link-image-repeat::before,
+.bttk-img-text-outer .image-text-widget-wrap::before {
     right: auto;
     left: -13px;
     top: 50%;
@@ -517,4 +519,21 @@ input[type="checkbox"] + label {
     right: 4px;
     padding-top: 30px;
     padding-left: 10px;
+}
+
+.elementor-panel .bttk-font-group,
+.elementor-panel .bttk-icons-list{
+    display: flex;
+    flex-wrap:wrap;
+    font-size:18px;
+    height: 400px;
+    overflow: hidden;
+}
+.elementor-panel .bttk-font-group li,
+.elementor-panel .bttk-icons-list li{
+    width:40px;
+    height:40px;
+    display: flex;
+    align-items:center;
+    justify-content:center;
 }

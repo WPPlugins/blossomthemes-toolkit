@@ -38,10 +38,10 @@ class BlossomThemes_Toolkit_Testimonial_Widget extends WP_Widget {
     public function widget( $args, $instance ) {
         
         $obj = new BlossomThemes_Toolkit_Functions();
-        $name   = ! empty( $instance['name'] ) ? $instance['name'] : '' ;        
-        $designation   = ! empty( $instance['designation'] ) ? $instance['designation'] : '' ;        
+        $name        = ! empty( $instance['name'] ) ? $instance['name'] : '' ;        
+        $designation = ! empty( $instance['designation'] ) ? $instance['designation'] : '' ;        
         $testimonial = ! empty( $instance['testimonial'] ) ? $instance['testimonial'] : '';
-        $image   = ! empty( $instance['image'] ) ? $instance['image'] : '';
+        $image       = ! empty( $instance['image'] ) ? $instance['image'] : '';
 
         if( $image ){
             /** Added to work for demo testimonial compatible */
@@ -61,8 +61,7 @@ class BlossomThemes_Toolkit_Testimonial_Widget extends WP_Widget {
                 <div class="bttk-testimonial-inner-holder">
                     <?php if( $image ){ ?>
                         <div class="img-holder">
-                            <?php echo wp_get_attachment_image( $attachment_id, $icon_img_size, false, 
-                                        array( 'alt' => esc_attr( $name )));?>
+                            <?php echo wp_get_attachment_image( $attachment_id, $icon_img_size, false, array( 'alt' => esc_attr( $name )));?>
                         </div>
                     <?php }?>
         

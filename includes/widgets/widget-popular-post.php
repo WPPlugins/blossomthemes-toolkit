@@ -80,7 +80,7 @@ class Bttk_Popular_Post extends WP_Widget {
      */
     public function widget( $args, $instance ) {
        
-        $title      = ! empty( $instance['title'] ) ?  $instance['title'] : __( 'Popular Posts', 'blossomthemes-toolkit' );
+        $title          = ! empty( $instance['title'] ) ?  $instance['title'] : __( 'Popular Posts', 'blossomthemes-toolkit' );
         $num_post       = ! empty( $instance['num_post'] ) ? $instance['num_post'] : 3 ;
         $show_thumbnail = ! empty( $instance['show_thumbnail'] ) ? $instance['show_thumbnail'] : '';
         $show_date      = ! empty( $instance['show_postdate'] ) ? $instance['show_postdate'] : '';
@@ -106,68 +106,74 @@ class Bttk_Popular_Post extends WP_Widget {
         }elseif( $based_on == 'comments' ){
             $arg['orderby'] = 'comment_count';
         }
+
+        $obj = new BlossomThemes_Toolkit_Functions;
         
+        $bttk_popular_post_size = apply_filters('bttk_popular_post_size', 'post-slider-thumb-size');
         $qry = new WP_Query( $arg );
         
         if( $qry->have_posts() ){
+
             echo $args['before_widget'];
             ob_start();
+
             if( $title ) echo $args['before_title'] . apply_filters( 'widget_title', $title, $instance, $this->id_base ) . $args['after_title'];
+
             $target = 'target="_self"';
             if( isset($instance['target']) && $instance['target']!='' )
             {
                 $target = 'target="_blank"';
             }
             ?>
-            <ul class="<?php echo esc_attr($style);?>">
+            <ul class="<?php echo esc_attr( $style );?>">
                 <?php
-                global $post; 
                 while( $qry->have_posts() ){
                     $qry->the_post();
                 ?>
                     <li>
-                        <?php if( has_post_thumbnail() && $show_thumbnail ){ ?>
+                        <?php 
+                        if( $show_thumbnail ){ ?>
                             <a <?php echo $target;?> href="<?php the_permalink();?>" class="post-thumbnail">
                                 <?php 
-                                $bttk_popular_post_size = apply_filters('bttk_popular_post_size', 'post-slider-thumb-size');
-                                the_post_thumbnail( $bttk_popular_post_size );
+                                    if( has_post_thumbnail() && $show_thumbnail ){ 
+                                        the_post_thumbnail( $bttk_popular_post_size, array( 'itemprop' => 'image' ) );
+                                    }
+                                    if( $show_thumbnail && !has_post_thumbnail() ){
+                                        //fallback svg
+                                        $obj->bttk_get_fallback_svg( $bttk_popular_post_size );
+                                    }
                                 ?>
                             </a>
                         <?php }
-                        if( $show_thumbnail && !has_post_thumbnail() ){
-                            echo '<a '.$target.' href="'.get_the_permalink().'" class="post-thumbnail"><img src="'.esc_url(BTTK_FILE_URL).'/public/css/image/no-featured-img.png"></a>';
-                        }
                         ?>
                         <div class="entry-header">
-                                <?php
-                                $category_detail = get_the_category($post->ID);//$post->ID
-                                echo '<span class="cat-links">';
-                                foreach($category_detail as $cd){
-                                echo '<a '.$target.' href="' . esc_url( get_category_link( $cd->term_id ) ) . '" alt="' . esc_attr( sprintf( __( 'View all posts in %s', 'blossomthemes-toolkit' ), $cd->name ) ) . '">' . esc_html( $cd->name ) . '</a>';
-                                }
-                                echo '</span>';
-                                ?>
-                            <h3 class="entry-title"><a <?php echo $target;?> href="<?php the_permalink(); ?>"><?php the_title();?></a></h3>
-                            <?php 
-                            if( $show_date  ){ ?>
-                                <div class="entry-meta"> 
-                                    <?php $obj = new BlossomThemes_Toolkit_Functions;
-                                    $obj->bttk_posted_on(); ?>
-                                </div>
                             <?php
+                            $category_detail = get_the_category( get_the_ID() );
+                            echo '<span class="cat-links">';
+                            foreach( $category_detail as $cd ){
+                                echo '<a '.$target.' href="' . esc_url( get_category_link( $cd->term_id ) ) . '" alt="' . esc_attr( sprintf( __( 'View all posts in %s', 'blossomthemes-toolkit' ), $cd->name ) ) . '">' . esc_html( $cd->name ) . '</a>';
                             }
-                            
+                            echo '</span>';
+                            ?>
+                            <h3 class="entry-title"><a <?php echo $target;?> href="<?php the_permalink(); ?>"><?php the_title();?></a></h3>
+
+                            <?php if( $show_date  ){ ?>
+                                <div class="entry-meta"> 
+                                    <?php $obj->bttk_posted_on(); ?>
+                                </div>
+                            <?php }
+                        
                             if( $based_on == 'views' && $view_count ){ ?>
                                 <span class="view-count"><?php echo esc_html( $this->bttk_get_views( get_the_ID() ) );?></span>
-                            <?php }elseif( $based_on == 'comments' && $comment_num ){ ?>
+                            <?php }
+                            elseif( $based_on == 'comments' && $comment_num ){ ?>
                                 <span class="comment-count"><i class="fa fa-comment" aria-hidden="true"></i><?php echo absint( get_comments_number() ); ?></span>
-                            <?php 
-                            }
-                            ?>
+                            <?php } ?>
                         </div>                        
                     </li>        
                 <?php    
                 }
+                wp_reset_postdata();  
             ?>
             </ul>
             <?php
@@ -175,7 +181,6 @@ class Bttk_Popular_Post extends WP_Widget {
             echo apply_filters( 'blossom_popular_post_widget_filter', $html, $args, $instance );
             echo $args['after_widget'];   
         }
-        wp_reset_postdata();  
     }
 
     //function to add different styling classes
@@ -198,7 +203,7 @@ class Bttk_Popular_Post extends WP_Widget {
      */
     public function form( $instance ) {
         
-        $title      = ! empty( $instance['title'] ) ?  $instance['title'] : __( 'Popular Posts', 'blossomthemes-toolkit' );
+        $title          = ! empty( $instance['title'] ) ?  $instance['title'] : __( 'Popular Posts', 'blossomthemes-toolkit' );
         $num_post       = ! empty( $instance['num_post'] ) ? $instance['num_post'] : 3 ;
         $show_thumbnail = ! empty( $instance['show_thumbnail'] ) ? $instance['show_thumbnail'] : '';
         $show_postdate  = ! empty( $instance['show_postdate'] ) ? $instance['show_postdate'] : '';
@@ -237,11 +242,9 @@ class Bttk_Popular_Post extends WP_Widget {
                 <?php
                 }
                 ?>
-                
             </select>
         </p>
 
-        
         <p>
             <input id="<?php echo esc_attr( $this->get_field_id( 'show_thumbnail' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'show_thumbnail' ) ); ?>" type="checkbox" value="1" <?php checked( '1', $show_thumbnail ); ?>/>
             <label for="<?php echo esc_attr( $this->get_field_id( 'show_thumbnail' ) ); ?>"><?php esc_html_e( 'Show Post Thumbnail', 'blossomthemes-toolkit' ); ?></label>

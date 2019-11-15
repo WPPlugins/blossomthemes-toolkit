@@ -2,9 +2,10 @@
 Contributors: blossomthemes
 Donate link: https://blossomthemes.com
 Tags: toolkit, blossom
-Requires at least: 4.3
-Tested up to: 5.0.0
-Stable tag: 2.1.2
+Requires at least: 4.4.0
+Tested up to: 5.3
+Requires PHP: 5.6
+Stable tag: 2.1.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,44 +46,65 @@ BlossomThemes Toolkit is a lightweight and safe plugin that generates 12 much-ne
 
 == Changelog ==
 
-= 1.0.0 =
-* Initial release
+= 2.1.4 =
 
-= 1.0.1 =
-* Compatibility test
+Released on: 15th November, 2019
 
-= 1.0.2 =
-* Compatibility test
+Enhancements:
 
-= 1.0.3 =
-* Custom categories widget
+* Posts date format specified to the default date_format option
+* Compatibility testing WordPress 5.3.
+* Added Rest API support for Portfolio post type and categories.
 
-= 1.0.4 =
-* More widget added
+Fixes:
 
-= 1.0.5 =
-* Minor design fixes
+* Icons List issue in Elementor fixed
+* Fixed JS error in Customizer.
+* Minor Bug Fixes
 
-= 1.0.6 =
-* Widget image url changed to id
+= 2.1.3 =
 
-= 1.0.7 =
-* Widget image url changed to id
+Released on: 26th September, 2019
 
-= 1.0.8 =
-* Author profile widget issues fix
+Fixes:
 
-= 2.0.0 =
-* FontAwesome 5 integrated
+* Popular and Recent Post thumbnail issue fixed.
+* Minor bug fixes.
 
-= 2.0.1 =
-* FontAwesome 5 plugin independent
+Enhancement:
 
-= 2.0.2 =
-* FontAwesome 5 integration issues fixed
+* Enqueued widget scripts in elementor edit screen Interface.
+* SVG updated for no featured images.
+* Filters added for theme support.
 
-= 2.0.3 =
-* Filter for frontend assets
+= 2.1.2 = 
+* CSS conflict issue fixed
+* Assets handler corrected
+
+= 2.1.1 = 
+* Fontawesome 5.6.3 updated
+* Portfolio responsive design issue fixed
+
+= 2.1.0 = 
+* Featured Page Widget Issue fixed
+
+= 2.0.9 = 
+* Images optimized for lazy-loading
+* Portfolio locate template path updated
+
+= 2.0.8 =
+* Ad widget issue fixed
+
+= 2.0.7 =
+* Call-to-Action Bgcolor issue fixed
+* Twitter Syndication js issue fixed
+
+= 2.0.6 =
+* Filter for all the widgets
+* Client Logo issue fixed
+
+= 2.0.5 =
+* Fixed Featured Page widget issue
 
 = 2.0.4 =
 * Anchor link target set in featured page, image text and team member widget
@@ -90,33 +112,41 @@ BlossomThemes Toolkit is a lightweight and safe plugin that generates 12 much-ne
 * Fixed multiple widgets repeater conflicts in image text, call to action and client logo widget
 * Loading assets in active widget instances only
 
-= 2.0.5 =
-* Fixed Featured Page widget issue
+= 2.0.3 =
+* Filter for frontend assets
 
-= 2.0.6 =
-* Filter for all the widgets
-* Client Logo issue fixed
+= 2.0.2 =
+* FontAwesome 5 integration issues fixed
 
-= 2.0.7 =
-* Call-to-Action Bgcolor issue fixed
-* Twitter Syndication js issue fixed
+= 2.0.1 =
+* FontAwesome 5 plugin independent
 
-= 2.0.8 =
-* Ad widget issue fixed
+= 2.0.0 =
+* FontAwesome 5 integrated
 
-= 2.0.9 = 
-* Images optimized for lazy-loading
-* Portfolio locate template path updated
+= 1.0.8 =
+* Author profile widget issues fix
 
-= 2.1.0 = 
-* Featured Page Widget Issue fixed
+= 1.0.7 =
+* Widget image url changed to id
 
-= 2.1.1 = 
-* Fontawesome 5.6.3 updated
-* Portfolio responsive design issue fixed
+= 1.0.6 =
+* Widget image url changed to id
 
-= 2.1.2 = 
-* CSS conflict issue fixed
-* Assets handler corrected
+= 1.0.5 =
+* Minor design fixes
 
+= 1.0.4 =
+* More widget added
 
+= 1.0.3 =
+* Custom categories widget
+
+= 1.0.2 =
+* Compatibility test
+
+= 1.0.1 =
+* Compatibility test
+
+= 1.0.0 =
+* Initial release

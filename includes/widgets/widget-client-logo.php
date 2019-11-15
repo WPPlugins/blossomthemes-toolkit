@@ -38,16 +38,23 @@ class Blossom_Client_Logo_Widget extends WP_Widget {
     public function widget( $args, $instance ) {
         
         $obj     = new BlossomThemes_Toolkit_Functions();
-        $title   = ! empty( $instance['title'] ) ? $instance['title'] : '' ;
-        $image   = ! empty( $instance['image'] ) ? $instance['image'] : '';
-        $link    = ! empty( $instance['link'] ) ? $instance['link'] : '';
-        $display_bw   = ! empty( $instance['display_bw'] ) ? $instance['display_bw'] : '' ;
+
+        $title      = ! empty( $instance['title'] ) ? $instance['title'] : '' ;
+        $image      = ! empty( $instance['image'] ) ? $instance['image'] : '';
+        $link       = ! empty( $instance['link'] ) ? $instance['link'] : '';
+        $display_bw = ! empty( $instance['display_bw'] ) ? $instance['display_bw'] : '' ;
         $target     = ! empty( $instance['target'] ) ? $instance['target'] : '';
+
         $class = '';
-        if( isset($display_bw) && $display_bw!='' )
-        {
+        if( isset( $display_bw ) && $display_bw != '' ){
             $class = "black-white";
         }
+
+        $target = 'target="_blank"';
+        if( isset( $instance['target'] ) && $instance['target'] != '' ){
+            $target = 'target="_self"';
+        }
+
         echo $args['before_widget']; 
         ob_start();
         ?>
@@ -55,20 +62,13 @@ class Blossom_Client_Logo_Widget extends WP_Widget {
                 <div class="blossom-iw-inner-holder">
                     <?php
                     if( $title ) echo $args['before_title'] . apply_filters( 'widget_title', $title, $instance, $this->id_base ) . $args['after_title'];
-                    $target = 'target="_blank"';
-                    if( isset($instance['target']) && $instance['target']!='' )
-                    {
-                        $target = 'target="_self"';
-                    }
-                    if( isset($image) && $image !=''){
-                        $size = sizeof( $instance['image']);
-                        $max = max(array_keys($instance['image']));
-                        // print_r($instance['image']);
+
+                    if( isset( $image ) && $image !='' ){
+
                         echo '<div class="blossom-inner-wrap">';
-                        // for ($i=0; $i <= $max; $i++) {
-                        foreach ($instance['image'] as $key => $value) {
-                            if( isset( $instance['image'][$key] ) && $instance['image'][$key]!='' ){
-                                
+                        foreach ( $instance['image'] as $key => $value ) {
+                            if( isset( $instance['image'][$key] ) && $instance['image'][$key] !='' )
+                            {
                                 $image_id = $instance['image'][$key];
 
                                 if ( !filter_var( $instance['image'][$key], FILTER_VALIDATE_URL ) === false ) {
@@ -79,17 +79,16 @@ class Blossom_Client_Logo_Widget extends WP_Widget {
                                 ?>
                                 <div class="image-holder <?php echo esc_attr( $class ); ?>">
                                     <?php
-                                    if( isset($instance['link'][$key]) && $instance['link'][$key]!='' )
+                                    if( isset( $instance['link'][$key] ) && $instance['link'][$key]!='' )
                                     { ?>
-                                        <a href="<?php echo esc_url($instance['link'][$key]);?>" <?php echo $target;?>>
+                                        <a href="<?php echo esc_url( $instance['link'][$key] );?>" <?php echo $target;?>>
                                     <?php
                                     }
+
                                     echo wp_get_attachment_image( $image_id, $cl_img_size, false, 
                                         array( 'alt' => esc_attr( $title )));
-                                    if( isset($instance['link'][$key]) && $instance['link'][$key]!='' )
-                                    {
-                                    echo '</a>';                                
-                                    }
+
+                                    if( isset( $instance['link'][$key] ) && $instance['link'][$key]!='' ){ echo '</a>'; }
                                     ?> 
                                 </div>
                                 <?php
@@ -115,11 +114,11 @@ class Blossom_Client_Logo_Widget extends WP_Widget {
      */
     public function form( $instance ) {
         $obj     = new BlossomThemes_Toolkit_Functions();
-        $title   = ! empty( $instance['title'] ) ? $instance['title'] : '' ;
-        $display_bw   = ! empty( $instance['display_bw'] ) ? $instance['display_bw'] : '' ;
-        $image   = ! empty( $instance['image'] ) ? $instance['image'] : '';
+        $title      = ! empty( $instance['title'] ) ? $instance['title'] : '' ;
+        $display_bw = ! empty( $instance['display_bw'] ) ? $instance['display_bw'] : '' ;
+        $image      = ! empty( $instance['image'] ) ? $instance['image'] : '';
         $target     = ! empty( $instance['target'] ) ? $instance['target'] : '';
-        $link    = ! empty( $instance['link'] ) ? $instance['link'] : '';
+        $link       = ! empty( $instance['link'] ) ? $instance['link'] : '';
         ?>
         <script type='text/javascript'>
             jQuery(document).ready(function($) {
@@ -188,17 +187,17 @@ class Blossom_Client_Logo_Widget extends WP_Widget {
      */
     public function update( $new_instance, $old_instance ) {
         $instance = array();
-        $instance['title']   = ! empty( $new_instance['title'] ) ? sanitize_text_field( $new_instance['title'] ) : '' ;
-        $instance['display_bw']   = ! empty( $new_instance['display_bw'] ) ? sanitize_text_field( $new_instance['display_bw'] ) : '' ;
+        $instance['title']      = ! empty( $new_instance['title'] ) ? sanitize_text_field( $new_instance['title'] ) : '' ;
+        $instance['display_bw'] = ! empty( $new_instance['display_bw'] ) ? esc_attr( $new_instance['display_bw'] ) : '' ;
+        $instance['target']     = ! empty( $new_instance['target'] ) ? esc_attr( $new_instance['target'] ) : '';
         
         foreach ( $new_instance['image'] as $key => $value ) {
             $instance['image'][$key]   = $value;
         }
-
         foreach ( $new_instance['link'] as $key => $value ) {
             $instance['link'][$key]    = $value;
         }
-        $instance['target']                  = ! empty( $new_instance['target'] ) ? esc_attr( $new_instance['target'] ) : '';
+
         return $instance;
     }  
 }  // class Blossom_Client_Logo_Widget

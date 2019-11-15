@@ -31,10 +31,10 @@ class BlossomThemes_Toolkit_Cta extends WP_Widget {
     function BlossomThemes_CTA_Button_Alignment()
     {
         $array = array(
-            'right'     => __('Right', 'blossomthemes-toolkit'),
-            'centered'  => __('Centered', 'blossomthemes-toolkit')
+            'right'     => __( 'Right', 'blossomthemes-toolkit' ),
+            'centered'  => __( 'Centered', 'blossomthemes-toolkit' )
         );
-        return apply_filters('blossomthemes_cta_button_alignment',$array);
+        return apply_filters( 'blossomthemes_cta_button_alignment', $array );
     }
 
     function BlossomThemes_CTA_Button_Numbers()
@@ -43,7 +43,7 @@ class BlossomThemes_Toolkit_Cta extends WP_Widget {
             '1'      => '1',
             '2'      => '2',
         );
-        return apply_filters('blossomthemes_cta_button_numbers',$array);
+        return apply_filters( 'blossomthemes_cta_button_numbers', $array );
     }
 
     function bttk_load_cta_colorpicker() {    
@@ -70,16 +70,19 @@ class BlossomThemes_Toolkit_Cta extends WP_Widget {
         $button2_text     = ! empty( $instance['button2_text'] ) ? $instance['button2_text'] : '' ;
         $button1_url      = ! empty( $instance['button1_url'] ) ? $instance['button1_url'] : '' ;
         $button2_url      = ! empty( $instance['button2_url'] ) ? $instance['button2_url'] : '' ;
+
         $bgcolor          = apply_filters('bttk_bg_color','#fff');
-        $widget_bg_color  = ! empty($instance['widget-bg-color']) ? esc_attr($instance['widget-bg-color']):$bgcolor;
-        $widget_bg_image  = !empty($instance['widget-bg-image']) ? esc_attr($instance['widget-bg-image']):'';
+        $widget_bg_color  = ! empty($instance['widget-bg-color']) ? esc_attr($instance['widget-bg-color']) : $bgcolor;
+        $widget_bg_image  = !empty($instance['widget-bg-image']) ? esc_attr($instance['widget-bg-image']) : '';
+
         $target = 'target="_self"';
-        if( isset($instance['target']) && $instance['target']!='' )
-        {
+        if( isset($instance['target']) && $instance['target']!='' ){
             $target = 'target="_blank"';
         }
+
         echo $args['before_widget'];
-        ob_start(); 
+        ob_start();
+
         $size = apply_filters('bttk_cta_img_size','full');
         if( $widget_bg_image ){
             /** Added to work for demo content compatible */   
@@ -90,7 +93,7 @@ class BlossomThemes_Toolkit_Cta extends WP_Widget {
                 $attachment_id = $obj->bttk_get_attachment_id( $widget_bg_image );
             }
 
-            $image_url   = wp_get_attachment_image_url( $attachment_id, $cta_img_size);
+            $image_url   = wp_get_attachment_image_url( $attachment_id, $cta_img_size );
                         
             $ctaclass = ' bttk-cta-bg';
             $bg = ' style="background:url(' . esc_url( $image_url ) . ') no-repeat; background-size: cover; background-position: center"';
@@ -98,23 +101,24 @@ class BlossomThemes_Toolkit_Cta extends WP_Widget {
             $ctaclass = ' text';
             $bg = ' style="background:' . sanitize_hex_color( $widget_bg_color ) . '"';
         }
+
         ?>        
         <div class="<?php echo esc_attr( $button_alignment . $ctaclass ); ?>"<?php echo $bg;?>>
             <div class="blossomtheme-cta-container">
                 <?php
                 if( $title ) echo $args['before_title'] . apply_filters( 'widget_title', $title, $instance, $this->id_base ) . $args['after_title']; ?>
                 <div class="text-holder">
-                        <?php if( $content ) echo wpautop( wp_kses_post( $content ) ); ?>
+                    <?php if( $content ) echo wpautop( wp_kses_post( $content ) ); ?>
                     <div class="button-wrap">
                         <?php
                             if( $button_number == '1' )
                             {
-                                if( isset( $button1_text ) && $button1_url!='' ) echo '<a '.$target. 'href="' . esc_url( $button1_url ) . '" class="btn-cta btn-1">' . esc_html( $button1_text ) . '</a>';
+                                if( isset( $button1_text ) && $button1_url !='' ) echo '<a '.$target. 'href="' . esc_url( $button1_url ) . '" class="btn-cta btn-1">' . esc_html( $button1_text ) . '</a>';
                             }
                             if( $button_number == '2' )
                             {
-                                if( isset( $button1_text ) && $button1_url!='' ) echo '<a '.$target. ' href="' . esc_url( $button1_url ) . '" class="btn-cta btn-1">' . esc_html( $button1_text ) . '</a>';
-                                if( isset( $button2_text ) && $button2_url!='' ) echo '<a '.$target. '  href="' . esc_url( $button2_url ) . '" class="btn-cta btn-2">' . esc_html( $button2_text ) . '</a>';
+                                if( isset( $button1_text ) && $button1_url !='' ) echo '<a '.$target. ' href="' . esc_url( $button1_url ) . '" class="btn-cta btn-1">' . esc_html( $button1_text ) . '</a>';
+                                if( isset( $button2_text ) && $button2_url !='' ) echo '<a '.$target. '  href="' . esc_url( $button2_url ) . '" class="btn-cta btn-2">' . esc_html( $button2_text ) . '</a>';
                             }
                         ?>
                     </div>
@@ -169,19 +173,20 @@ class BlossomThemes_Toolkit_Cta extends WP_Widget {
      * @param array $instance Previously saved values from database.
      */
     public function form( $instance ) {
-        $obj          = new BlossomThemes_Toolkit_Functions();
-        $title        = ! empty( $instance['title'] ) ? $instance['title'] : '' ;        
-        $content      = ! empty( $instance['content'] ) ? $instance['content'] : '';
-        $button_alignment     = ! empty( $instance['button_alignment'] ) ? $instance['button_alignment'] : '';
-        $button_number     = ! empty( $instance['button_number'] ) ? $instance['button_number'] : '';
-        $button1_text = ! empty( $instance['button1_text'] ) ? $instance['button1_text'] : '' ;
-        $button2_text = ! empty( $instance['button2_text'] ) ? $instance['button2_text'] : '' ;
-        $button1_url  = ! empty( $instance['button1_url'] ) ? $instance['button1_url'] : '' ;
-        $button2_url  = ! empty( $instance['button2_url'] ) ? $instance['button2_url'] : '' ;
-        $bgcolor = apply_filters('bttk_cta_bg_color','#ffffff');
-        $widget_bg_color        = ! empty($instance['widget-bg-color']) ? esc_attr($instance['widget-bg-color']):$bgcolor;
-        $widget_bg_image        = !empty($instance['widget-bg-image']) ? esc_attr($instance['widget-bg-image']):'';
-        $target     = ! empty( $instance['target'] ) ? $instance['target'] : '';
+        $obj = new BlossomThemes_Toolkit_Functions();
+        $title            = ! empty( $instance['title'] ) ? $instance['title'] : '' ;        
+        $content          = ! empty( $instance['content'] ) ? $instance['content'] : '';
+        $button_alignment = ! empty( $instance['button_alignment'] ) ? $instance['button_alignment'] : '';
+        $button_number    = ! empty( $instance['button_number'] ) ? $instance['button_number'] : '';
+        $button1_text     = ! empty( $instance['button1_text'] ) ? $instance['button1_text'] : '' ;
+        $button2_text     = ! empty( $instance['button2_text'] ) ? $instance['button2_text'] : '' ;
+        $button1_url      = ! empty( $instance['button1_url'] ) ? $instance['button1_url'] : '' ;
+        $button2_url      = ! empty( $instance['button2_url'] ) ? $instance['button2_url'] : '' ;
+        $target           = ! empty( $instance['target'] ) ? $instance['target'] : '';
+        
+        $bgcolor = apply_filters( 'bttk_cta_bg_color','#ffffff' );
+        $widget_bg_color        = ! empty( $instance['widget-bg-color'] ) ? esc_attr( $instance['widget-bg-color'] ) : $bgcolor;
+        $widget_bg_image        = ! empty( $instance['widget-bg-image'] ) ? esc_attr( $instance['widget-bg-image'] ) : '';
         ?>
         <p>
             <label for="<?php echo esc_attr( $this->get_field_id( 'title' ) ); ?>"><?php esc_html_e( 'Title', 'blossomthemes-toolkit' ); ?></label> 
@@ -251,15 +256,18 @@ class BlossomThemes_Toolkit_Cta extends WP_Widget {
             $obj->bttk_get_image_field( $this->get_field_id( 'widget-bg-image' ), $this->get_field_name( 'widget-bg-image' ),  $widget_bg_image, __( 'Upload Image', 'blossomthemes-toolkit' ) );
     echo 
     '<script>
-    $(".cta-button-number").change(function() {
-        if( $(this).val()== 2 )
-        {
-            $(this).parent().siblings(".button-one-info, .button-two-info").show();
-        }
-        else{
-            $(this).parent().siblings(".button-two-info").fadeOut();
-        }
+    jQuery(document).ready(function($){
+        $(".cta-button-number").change(function() {
+            if( $(this).val()== 2 )
+            {
+                $(this).parent().siblings(".button-one-info, .button-two-info").show();
+            }
+            else{
+                $(this).parent().siblings(".button-two-info").fadeOut();
+            }
+        });
     });
+
     </script>';
     }
     
@@ -275,18 +283,19 @@ class BlossomThemes_Toolkit_Cta extends WP_Widget {
      */
     public function update( $new_instance, $old_instance ) {
         $instance = array();
-        $instance['title']        = ! empty( $new_instance['title'] ) ? sanitize_text_field( $new_instance['title'] ) : '' ;
-        $instance['content']      = ! empty( $new_instance['content'] ) ? wp_kses_post( $new_instance['content'] ) : '';
-        $instance['button_number']     = ! empty( $new_instance['button_number'] ) ? esc_attr( $new_instance['button_number'] ) : '';
-        $instance['button_alignment']     = ! empty( $new_instance['button_alignment'] ) ? esc_attr( $new_instance['button_alignment'] ) : 'center';
-        $instance['button1_url']  = ! empty( $new_instance['button1_url'] ) ? esc_url_raw( $new_instance['button1_url'] ) : '';
-        $instance['button2_url']  = ! empty( $new_instance['button2_url'] ) ? esc_url_raw( $new_instance['button2_url'] ) : '';
-        $instance['button1_text'] = ! empty( $new_instance['button1_text'] ) ? sanitize_text_field( $new_instance['button1_text'] ) : '';
-        $instance['button2_text'] = ! empty( $new_instance['button2_text'] ) ? sanitize_text_field( $new_instance['button2_text'] ) : '';
-        $bgcolor = apply_filters('bttk_bg_color','#fff');
-        $instance['widget-bg-color']        = isset($new_instance['widget-bg-color']) ? esc_attr($new_instance['widget-bg-color']):$bgcolor;
-        $instance['widget-bg-image']        = isset($new_instance['widget-bg-image']) ? esc_attr($new_instance['widget-bg-image']):'';
-        $instance['target']                  = ! empty( $new_instance['target'] ) ? esc_attr( $new_instance['target'] ) : '';
+        $instance['title']            = ! empty( $new_instance['title'] ) ? sanitize_text_field( $new_instance['title'] ) : '' ;
+        $instance['content']          = ! empty( $new_instance['content'] ) ? wp_kses_post( $new_instance['content'] ) : '';
+        $instance['button_number']    = ! empty( $new_instance['button_number'] ) ? esc_attr( $new_instance['button_number'] ) : '';
+        $instance['button_alignment'] = ! empty( $new_instance['button_alignment'] ) ? esc_attr( $new_instance['button_alignment'] ) : 'center';
+        $instance['button1_url']      = ! empty( $new_instance['button1_url'] ) ? esc_url_raw( $new_instance['button1_url'] ) : '';
+        $instance['button2_url']      = ! empty( $new_instance['button2_url'] ) ? esc_url_raw( $new_instance['button2_url'] ) : '';
+        $instance['button1_text']     = ! empty( $new_instance['button1_text'] ) ? sanitize_text_field( $new_instance['button1_text'] ) : '';
+        $instance['button2_text']     = ! empty( $new_instance['button2_text'] ) ? sanitize_text_field( $new_instance['button2_text'] ) : '';
+        
+        $bgcolor                      = apply_filters('bttk_bg_color','#fff');
+        $instance['widget-bg-color']  = isset($new_instance['widget-bg-color']) ? esc_attr($new_instance['widget-bg-color']):$bgcolor;
+        $instance['widget-bg-image']  = isset($new_instance['widget-bg-image']) ? esc_attr($new_instance['widget-bg-image']):'';
+        $instance['target']           = ! empty( $new_instance['target'] ) ? esc_attr( $new_instance['target'] ) : '';
         
         return $instance;
     }
