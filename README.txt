@@ -5,7 +5,7 @@ Tags: toolkit, blossom
 Requires at least: 4.4.0
 Tested up to: 5.3
 Requires PHP: 5.6
-Stable tag: 2.1.4
+Stable tag: 2.1.5
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -45,6 +45,15 @@ BlossomThemes Toolkit is a lightweight and safe plugin that generates 12 much-ne
 1. Widgets
 
 == Changelog ==
+
+= 2.1.5 =
+
+Released on: 18th November, 2019
+
+Fixes:
+
+* Image Alignmnet issue in Featured Page Widget fixed
+* Minor bug fixes.
 
 = 2.1.4 =
 
