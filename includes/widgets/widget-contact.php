@@ -101,15 +101,18 @@ class Bttk_Contact_Social_Links extends WP_Widget {
             
             if( $telephone || $email || $address ){ 
                 echo '<ul class="contact-list">';
-                if( $telephone != '' )
+                if( $telephone != '' ) {
                     $telephone_class = apply_filters( 'bttk_telephone_class', '<i class="fa fa-phone"></i>' );
                     echo '<li>'.$telephone_class.'<a href="' . esc_url( 'tel:' . preg_replace( '/\D/', '', $telephone ) ) . '">' . esc_html( $telephone ) . '</a></li>';
-                if( $email !='' ) 
+                }
+                if(  $email !='' ) {
                     $email_class = apply_filters( 'bttk_email_class', '<i class="fa fa-envelope"></i>' );
                     echo '<li>'.$email_class.'<a href="' . esc_url( 'mailto:' . sanitize_email( $email ) ) . '">' . esc_html( $email ) . '</a></li>';
-                if( $address !='' )
+                }
+                if( $address !='' ) {
                     $address_class = apply_filters( 'bttk_address_class', '<i class="fa fa-map-marker"></i>' ); 
                     echo '<li>'.$address_class. esc_html( $address ) . '</li>';                
+                }
                 echo '</ul>';
             }
             

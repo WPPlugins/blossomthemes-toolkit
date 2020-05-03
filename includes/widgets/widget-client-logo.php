@@ -191,11 +191,20 @@ class Blossom_Client_Logo_Widget extends WP_Widget {
         $instance['display_bw'] = ! empty( $new_instance['display_bw'] ) ? esc_attr( $new_instance['display_bw'] ) : '' ;
         $instance['target']     = ! empty( $new_instance['target'] ) ? esc_attr( $new_instance['target'] ) : '';
         
-        foreach ( $new_instance['image'] as $key => $value ) {
-            $instance['image'][$key]   = $value;
+        if(isset($new_instance['image'])) {
+            if( count( array_filter( $new_instance['image'] ) ) != 0 ) { 
+                foreach ( $new_instance['image'] as $key => $value ) {
+                    $instance['image'][$key]   = $value;
+                }
+            }
         }
-        foreach ( $new_instance['link'] as $key => $value ) {
-            $instance['link'][$key]    = $value;
+
+        if(isset($new_instance['link'])){
+            if( count( array_filter( $new_instance['link'] ) ) != 0 ){ 
+                foreach ( $new_instance['link'] as $key => $value ) {
+                    $instance['link'][$key]    = $value;
+                }
+            }
         }
 
         return $instance;

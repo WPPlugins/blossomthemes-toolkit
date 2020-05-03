@@ -2,7 +2,11 @@ jQuery(document).ready(function($){
     $('body').on('click', '#add-faq:visible', function(e) {
         e.preventDefault();
         da = $(this).siblings('.widget-client-faq-repeater').attr('id');
-        suffix = da.match(/\d+/);
+        if( $('body').hasClass('elementor-editor-active') ){
+            suffix = 'REPLACE_TO_ID';
+        }else{
+            suffix = da.match(/\d+/); 
+        }
         len=0;
         $( '.faqs-repeat:visible' ).each(function() {
             var value =  $(this).attr( 'data-id' );
@@ -304,7 +308,11 @@ jQuery(document).ready(function($){
     $('body').on('click', '#add-user-socicon', function (e){ 
         e.preventDefault();
         da = $(this).siblings('.bttk-sortable-icons').attr('id');
-        suffix = da.match(/\d+/);
+        if( $('body').hasClass('elementor-editor-active') ){
+            suffix = 'REPLACE_TO_ID';
+        }else{
+            suffix = da.match(/\d+/); 
+        }
         var maximum=0;
         $( '.social-share-list' ).each(function() {
         var value =  $(this).attr( 'data-id' );
@@ -331,7 +339,11 @@ jQuery(document).ready(function($){
     $('body').on('click', '.bttk-social-add', function(e) {
         e.preventDefault();
         da = $(this).siblings('.bttk-sortable-links').attr('id');
-        suffix = da.match(/\d+/);
+        if( $('body').hasClass('elementor-editor-active') ){
+            suffix = 'REPLACE_TO_ID';
+        }else{
+            suffix = da.match(/\d+/); 
+        }
         var maximum=0;
         $( '.bttk-social-icon-wrap:visible' ).each(function() {
             var value =  $(this).attr( 'data-id' );
@@ -380,7 +392,11 @@ jQuery(document).ready(function($){
     $('body').on('click', '.bttk-contact-social-add:visible', function(e) {
         e.preventDefault();
         da = $(this).siblings('.bttk-contact-sortable-links').attr('id');
-        suffix = da.match(/\d+/);
+        if( $('body').hasClass('elementor-editor-active') ){
+            suffix = 'REPLACE_TO_ID';
+        }else{
+            suffix = da.match(/\d+/); 
+        }
         var maximum=0;
         $( '.bttk-contact-social-icon-wrap:visible' ).each(function() {
             var value =  $(this).attr( 'data-id' );
@@ -422,7 +438,11 @@ jQuery(document).ready(function($){
     $('body').on('click', '.bttk-itw-add', function(e) {
         e.preventDefault();
         da = $(this).siblings('.bttk-img-text-outer').attr('id');
-        suffix = da.match(/\d+/);
+        if( $('body').hasClass('elementor-editor-active') ){
+            suffix = 'REPLACE_TO_ID';
+        }else{
+            suffix = da.match(/\d+/); 
+        }
         var maximum=0;
         $( '.image-text-widget-wrap:visible' ).each(function() {
             var value =  $(this).attr( 'data-id' );
@@ -474,7 +494,11 @@ jQuery(document).ready(function($){
     $('body').on('click', '.add-logo:visible', function(e) {
         e.preventDefault();
         da = $(this).siblings('.widget-client-logo-repeater').attr('id');
-        suffix = da.match(/\d+/);
+        if( $('body').hasClass('elementor-editor-active') ){
+            suffix = 'REPLACE_TO_ID';
+        }else{
+            suffix = da.match(/\d+/); 
+        }
         var len = $('.link-image-repeat:visible').length;
         len++;
         var newinput = $('.bttk-client-logo-template').clone();

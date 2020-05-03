@@ -196,8 +196,6 @@ class Bttk_Twitter_Feeds_Widget extends WP_Widget {
 		$instance['tweetstoshow']     = ! empty( $new_instance['tweetstoshow'] ) ? absint( $new_instance['tweetstoshow'] ) : 3;
         $instance['theme']            =  isset($new_instance['theme']) ? esc_attr($new_instance['theme']):'light';
 		
-        if( $old_instance['username'] != $new_instance['username'] ) delete_option( 'bttk_last_cache_time' );
-		
         return $instance;
 	}	
 } 

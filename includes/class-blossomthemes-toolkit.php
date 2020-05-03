@@ -291,6 +291,7 @@ class Blossomthemes_Toolkit {
 		$this->loader->add_action( 'init',  $plugin_admin, 'bttk_register_post_types' );
 		$this->loader->add_action( 'init',  $plugin_admin,'bttk_create_post_type_taxonomies', 0 );
 		$this->loader->add_action( 'wp_loaded', $plugin_admin, 'wpte_add_portfolio_templates' );
+		$this->loader->add_action( 'rest_api_init', $plugin_admin, 'wpte_add_portfolio_templates' );
 		$this->loader->add_filter( 'template_include', $plugin_admin, 'bttk_include_template_function' );
 	}
 

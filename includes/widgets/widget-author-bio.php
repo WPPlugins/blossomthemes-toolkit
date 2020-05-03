@@ -462,7 +462,7 @@ class Bttk_Author_Bio extends WP_Widget {
         $email = get_option('admin_email');
 
         $instance['title']          = ! empty( $new_instance['title'] ) ? sanitize_text_field( $new_instance['title'] ) : '';
-        $instance['target']         = $new_instance['target'];
+        $instance['target']         = ! empty( $new_instance['target'] ) ? esc_attr( $new_instance['target'] ) : '';
         $instance['name']           = ! empty( $new_instance['name'] ) ? sanitize_text_field( $new_instance['name'] ) : '';
         $instance['email']          = ! empty( $new_instance['email'] ) ? sanitize_text_field( $new_instance['email'] ) : $email;
         $instance['content']        = ! empty( $new_instance['content'] ) ? wp_kses_post( $new_instance['content'] ) : '';

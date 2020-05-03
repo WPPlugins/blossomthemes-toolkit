@@ -38,7 +38,7 @@ class BlossomThemes_Toolkit_Stat_Counter_Widget extends WP_Widget {
      */
     public function widget( $args, $instance ) {
 
-        if ( is_active_widget( false, false, $this->id_base, true ) ) {
+        if ( is_active_widget( false, false, $this->id_base, true ) || class_exists( 'Elementor\\Plugin' ) ) {
 
             wp_enqueue_script( 'odometer', BTTK_FILE_URL . '/public/js/odometer.min.js', array( 'jquery' ), '0.4.6', false );
             wp_enqueue_script( 'waypoint', BTTK_FILE_URL . '/public/js/waypoint.min.js', array( 'jquery' ), '2.0.3', false );
@@ -174,10 +174,10 @@ class BlossomThemes_Toolkit_Stat_Counter_Widget extends WP_Widget {
     public function update( $new_instance, $old_instance ) {
         $instance = array();
         
-        $instance['title']      = sanitize_text_field( $new_instance['title'] );
-        $instance['counter']    = absint( $new_instance['counter'] );
-        $instance['icon']       = esc_attr( $new_instance['icon'] );
-        $instance['show_comma'] = absint( $new_instance['show_comma'] );
+        $instance['title']      = ! empty( $new_instance['title'] ) ? sanitize_text_field( $new_instance['title'] ) : '' ;
+        $instance['counter']    = ! empty( $new_instance['counter'] ) ? absint( $new_instance['counter'] ) : '';
+        $instance['icon']       = ! empty( $new_instance['icon'] ) ? esc_attr( $new_instance['icon'] ) : '';
+        $instance['show_comma'] = ! empty( $new_instance['show_comma'] ) ? absint( $new_instance['show_comma'] ) : '';
        
         return $instance;
     }

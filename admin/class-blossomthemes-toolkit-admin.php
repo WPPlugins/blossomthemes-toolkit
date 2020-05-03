@@ -169,12 +169,18 @@ class Blossomthemes_Toolkit_Admin {
      * Portfolio template added.
     */
 	function wpte_add_portfolio_templates() {
-	    if( is_admin() ) {
-	        add_filter( 'theme_page_templates', array($this, 'bttk_filter_admin_page_templates' ) );
-	    }
-	    else {
-	        add_filter( 'page_template', array( $this, 'bttk_get_portfolio_template' ) );
-	    }
+
+		// If REST_REQUEST is defined (by WordPress) and is a TRUE, then it's a REST API request.
+		$is_rest_route = (defined('REST_REQUEST') && REST_REQUEST);
+		if (
+			(is_admin() && !$is_rest_route) || // admin and AJAX (via admin-ajax.php) requests
+			(!is_admin() && $is_rest_route)    // REST requests only
+		) {
+			add_filter('theme_page_templates', array($this, 'bttk_filter_admin_page_templates'));
+		} else {
+			add_filter('page_template', array($this, 'bttk_get_portfolio_template'));
+		}
+
 	}
 
 	/**
@@ -373,8 +379,37 @@ class Blossomthemes_Toolkit_Admin {
 
 		$posts = array(
 			'blossom-portfolio' => array( 
-				'singular_name'		  => 'Portfolio',
-				'general_name'		  => 'Portfolios',
+				'label'		  => __( 'Portfolio', 'blossomthemes-toolkit' ),
+				'description' => __( 'Portfolio Post Type', 'blossomthemes-toolkit' ),
+				'labels'              => array(
+					'name'                  => _x( 'Portfolios', 'Post Type General Name', 'blossomthemes-toolkit' ),
+					'singular_name'         => _x( 'Portfolio', 'Post Type Singular Name', 'blossomthemes-toolkit' ),
+					'menu_name'             => _x( 'Portfolios', 'admin menu', 'blossomthemes-toolkit' ),
+					'name_admin_bar'        => _x( 'Portfolio', 'add new on admin bar', 'blossomthemes-toolkit' ),
+					'add_new'               => _x( 'Add New', 'Portfolio', 'blossomthemes-toolkit' ),
+					'add_new_item'          => __( 'Add New Portfolio', 'blossomthemes-toolkit' ),
+					'archives'              => __( 'Portfolio Archives', 'blossomthemes-toolkit' ),
+					'attributes'            => __( 'Portfolio Attributes', 'blossomthemes-toolkit' ),
+					'parent_item_colon'     => __( 'Parent Portfolio:', 'blossomthemes-toolkit' ),
+					'all_items'             => __( 'All Portfolios', 'blossomthemes-toolkit' ),
+					'new_item'              => __( 'New Portfolio', 'blossomthemes-toolkit' ),
+					'edit_item'             => __( 'Edit Portfolio', 'blossomthemes-toolkit' ),
+					'update_item'           => __( 'Update Portfolio', 'blossomthemes-toolkit' ),
+					'view_item'             => __( 'View Portfolio', 'blossomthemes-toolkit' ),
+					'view_items'            => __( 'View Portfolios', 'blossomthemes-toolkit' ),
+					'search_items'          => __( 'Search Portfolio', 'blossomthemes-toolkit' ),
+					'not_found'             => __( 'Not found', 'blossomthemes-toolkit' ),
+					'not_found_in_trash'    => __( 'Not found in Trash', 'blossomthemes-toolkit' ),
+					'featured_image'        => __( 'Featured Image', 'blossomthemes-toolkit' ),
+					'set_featured_image'    => __( 'Set featured image', 'blossomthemes-toolkit' ),
+					'remove_featured_image' => __( 'Remove featured image', 'blossomthemes-toolkit' ),
+					'use_featured_image'    => __( 'Use as featured image', 'blossomthemes-toolkit' ),
+					'insert_into_item'      => __( 'Insert into Portfolio', 'blossomthemes-toolkit' ),
+					'uploaded_to_this_item' => __( 'Uploaded to this Portfolio', 'blossomthemes-toolkit' ),
+					'items_list'            => __( 'Portfolios list', 'blossomthemes-toolkit' ),
+					'items_list_navigation' => __( 'Portfolios list navigation', 'blossomthemes-toolkit' ),
+					'filter_items_list'     => __( 'Filter Portfolios list', 'blossomthemes-toolkit' ),
+				),
 				'dashicon'			  => 'dashicons-portfolio',
 				'taxonomy'			  => 'blossom_portfolio_categories',
 				'taxonomy_slug'		  => 'portfolio-category',
@@ -383,7 +418,10 @@ class Blossomthemes_Toolkit_Admin {
 				'show_in_nav_menus'	  => true,
 				'show_in_rest'   	  => true,
 				'supports' 			  => array( 'title', 'editor', 'author', 'thumbnail', 'excerpt' ),
-                'rewrite'             => array( 'slug' => 'portfolio' ),
+				'rewrite'             => array( 'slug' => 'portfolio' ),
+				'tax_general_name' => _x( 'Portfolios Categories', 'taxonomy general name', 'blossomthemes-toolkit' ),
+				'tax_singular_name' => _x( 'Portfolio Category', 'taxonomy singular name', 'blossomthemes-toolkit' ),
+				'tax_menu_name'     => __( 'Portfolios Categories', 'blossomthemes-toolkit')
 			),
 		);
 		$posts = apply_filters( 'bttk_get_posttype_array', $posts );
@@ -398,57 +436,29 @@ class Blossomthemes_Toolkit_Admin {
 	function bttk_register_post_types() {
 		$myarray = $this->bttk_get_posttype_array();
 		foreach ($myarray as $key => $value) {
-			$labels = array(
-		'name'                  => _x( $value['general_name'], 'Post Type General Name', 'blossomthemes-toolkit' ),
-		'singular_name'         => _x( $value['singular_name'], 'Post Type Singular Name', 'blossomthemes-toolkit' ),
-		'menu_name'             => __( $value['general_name'], 'blossomthemes-toolkit' ),
-		'name_admin_bar'        => __( $value['singular_name'], 'blossomthemes-toolkit' ),
-		'archives'              => __( $value['singular_name'].' Archives', 'blossomthemes-toolkit' ),
-		'attributes'            => __( $value['singular_name'].' Attributes', 'blossomthemes-toolkit' ),
-		'parent_item_colon'     => __( 'Parent '. $value['singular_name'].':', 'blossomthemes-toolkit' ),
-		'all_items'             => __( 'All '. $value['general_name'], 'blossomthemes-toolkit' ),
-		'add_new_item'          => __( 'Add New '. $value['singular_name'], 'blossomthemes-toolkit' ),
-		'add_new'               => __( 'Add New', 'blossomthemes-toolkit' ),
-		'new_item'              => __( 'New '. $value['singular_name'], 'blossomthemes-toolkit' ),
-		'edit_item'             => __( 'Edit '. $value['singular_name'], 'blossomthemes-toolkit' ),
-		'update_item'           => __( 'Update '. $value['singular_name'], 'blossomthemes-toolkit' ),
-		'view_item'             => __( 'View '. $value['singular_name'], 'blossomthemes-toolkit' ),
-		'view_items'            => __( 'View '. $value['general_name'], 'blossomthemes-toolkit' ),
-		'search_items'          => __( 'Search '. $value['singular_name'], 'blossomthemes-toolkit' ),
-		'not_found'             => __( 'Not found', 'blossomthemes-toolkit' ),
-		'not_found_in_trash'    => __( 'Not found in Trash', 'blossomthemes-toolkit' ),
-		'featured_image'        => __( 'Featured Image', 'blossomthemes-toolkit' ),
-		'set_featured_image'    => __( 'Set featured image', 'blossomthemes-toolkit' ),
-		'remove_featured_image' => __( 'Remove featured image', 'blossomthemes-toolkit' ),
-		'use_featured_image'    => __( 'Use as featured image', 'blossomthemes-toolkit' ),
-		'insert_into_item'      => __( 'Insert into '.$value['singular_name'], 'blossomthemes-toolkit' ),
-		'uploaded_to_this_item' => __( 'Uploaded to this '.$value['singular_name'], 'blossomthemes-toolkit' ),
-		'items_list'            => __( $value['general_name'] .' list', 'blossomthemes-toolkit' ),
-		'items_list_navigation' => __( $value['general_name'] .' list navigation', 'blossomthemes-toolkit' ),
-		'filter_items_list'     => __( 'Filter '. $value['general_name'] .'list', 'blossomthemes-toolkit' ),
-	);
-	$args = array(
-		'label'                 => __( $value['singular_name'].'', 'blossomthemes-toolkit' ),
-		'description'           => __( $value['singular_name'].' Post Type', 'blossomthemes-toolkit' ),
-		'labels'                => $labels,
-		'supports'              => $value['supports'],
-		'hierarchical'          => false,
-		'public'                => true,
-		'show_ui'               => true,
-		'show_in_menu'          => true,
-		'show_in_rest'          => $value['show_in_rest'],
-		'menu_icon'             => $value['dashicon'],
-		'show_in_admin_bar'     => true,
-		'show_in_nav_menus'     => $value['show_in_nav_menus'],
-		'can_export'            => true,
-		'has_archive'           => $value['has_archive'],		
-		'exclude_from_search'   => $value['exclude_from_search'],
-		'publicly_queryable'    => true,
-		'capability_type'       => 'page',
-        'rewrite'               => $value['rewrite'],
-	);
-		register_post_type( $key, $args );
-	    flush_rewrite_rules();
+			
+			$args = array(
+				'label'                 => $value['label'],
+				'description'           => $value['description'],
+				'labels'                => $value['labels'],
+				'supports'              => $value['supports'],
+				'hierarchical'          => false,
+				'public'                => true,
+				'show_ui'               => true,
+				'show_in_menu'          => true,
+				'show_in_rest'          => $value['show_in_rest'],
+				'menu_icon'             => $value['dashicon'],
+				'show_in_admin_bar'     => true,
+				'show_in_nav_menus'     => $value['show_in_nav_menus'],
+				'can_export'            => true,
+				'has_archive'           => $value['has_archive'],		
+				'exclude_from_search'   => $value['exclude_from_search'],
+				'publicly_queryable'    => true,
+				'capability_type'       => 'page',
+				'rewrite'               => $value['rewrite'],
+			);
+			register_post_type( $key, $args );
+			flush_rewrite_rules();
 		}
 	}
 
@@ -464,8 +474,8 @@ class Blossomthemes_Toolkit_Admin {
 			if(isset($value['taxonomy']))
 			{
 				$labels = array(
-					'name'              => _x( $value['singular_name'].' Categories', 'taxonomy general name', 'blossomthemes-toolkit' ),
-					'singular_name'     => _x( $value['singular_name'].' Category', 'taxonomy singular name', 'blossomthemes-toolkit' ),
+					'name'              => $value['tax_general_name'],
+					'singular_name'     => $value['tax_singular_name'],
 					'search_items'      => __( 'Search Categories', 'blossomthemes-toolkit' ),
 					'all_items'         => __( 'All Categories', 'blossomthemes-toolkit' ),
 					'parent_item'       => __( 'Parent Categories', 'blossomthemes-toolkit' ),
@@ -474,7 +484,7 @@ class Blossomthemes_Toolkit_Admin {
 					'update_item'       => __( 'Update Categories', 'blossomthemes-toolkit' ),
 					'add_new_item'      => __( 'Add New Categories', 'blossomthemes-toolkit' ),
 					'new_item_name'     => __( 'New Categories Name', 'blossomthemes-toolkit' ),
-					'menu_name'         => __( $value['singular_name'].' Categories', 'blossomthemes-toolkit' ),
+					'menu_name'         => $value['tax_menu_name'],
 				);
 
 				$args = array(
