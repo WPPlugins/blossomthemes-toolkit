@@ -73,10 +73,14 @@ class Blossomthemes_Toolkit_Admin {
 		 * class.
 		 */
 
-		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/blossomthemes-toolkit-admin.css', array(), $this->version, 'all' );
-		wp_enqueue_style( 'chosen', plugin_dir_url( __FILE__ ) . 'css/chosen.min.css', array(), $this->version, 'all' );
-		wp_enqueue_style( 'wp-color-picker' ); 
-    	wp_enqueue_style('thickbox');
+		$screen = get_current_screen();
+
+		if ( $screen->post_type == 'blossom-portfolio' || $screen->id === "widgets" || $screen->id === "customize" ) {
+			wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/blossomthemes-toolkit-admin.css', array(), $this->version, 'all' );
+			wp_enqueue_style( 'chosen', plugin_dir_url( __FILE__ ) . 'css/chosen.min.css', array(), $this->version, 'all' );
+			wp_enqueue_style( 'wp-color-picker' ); 
+			wp_enqueue_style('thickbox');
+		}
 
 	}
 
@@ -98,26 +102,30 @@ class Blossomthemes_Toolkit_Admin {
 		 * between the defined hooks and the functions defined in this
 		 * class.
 		 */
-		wp_enqueue_media();
-		wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/blossomthemes-toolkit-admin.js', array( 'jquery','wp-color-picker' ), $this->version, true );
-		wp_localize_script( $this->plugin_name, 'bttk_theme_toolkit_pro_uploader', array(
-        	'upload' => __( 'Upload', 'blossomthemes-toolkit' ),
-        	'change' => __( 'Change', 'blossomthemes-toolkit' ),
-        	'msg'    => __( 'Please upload valid image file.', 'blossomthemes-toolkit' )
-    	));
-		$confirming = array( 
-					'msg'       => __( 'Are you sure?', 'blossomthemes-toolkit' ),
-					'category'	=> __('Select Categories','blossomthemes-toolkit')
-					);
-		wp_localize_script( $this->plugin_name, 'sociconsmsg', $confirming );
+		$screen = get_current_screen();
 
-		wp_localize_script( $this->plugin_name, 'sociconsmsg', array(
-				'msg' => __( 'Are you sure you want to delete this Social Media?', 'blossomthemes-toolkit' )));
+		if ( $screen->post_type == 'blossom-portfolio' || $screen->id === "widgets" || $screen->id === "customize" ) {
+			wp_enqueue_media();
+			wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/blossomthemes-toolkit-admin.js', array( 'jquery','wp-color-picker' ), $this->version, true );
+			wp_localize_script( $this->plugin_name, 'bttk_theme_toolkit_pro_uploader', array(
+				'upload' => __( 'Upload', 'blossomthemes-toolkit' ),
+				'change' => __( 'Change', 'blossomthemes-toolkit' ),
+				'msg'    => __( 'Please upload valid image file.', 'blossomthemes-toolkit' )
+			));
+			$confirming = array( 
+						'msg'       => __( 'Are you sure?', 'blossomthemes-toolkit' ),
+						'category'	=> __('Select Categories','blossomthemes-toolkit')
+						);
+			wp_localize_script( $this->plugin_name, 'sociconsmsg', $confirming );
 
-		wp_enqueue_script( 'chosen', plugin_dir_url( __FILE__ ) . 'js/chosen.jquery.min.js', array( 'jquery' ), $this->version, true );
+			wp_localize_script( $this->plugin_name, 'sociconsmsg', array(
+					'msg' => __( 'Are you sure you want to delete this Social Media?', 'blossomthemes-toolkit' )));
 
-		wp_enqueue_script( 'font-awesome', plugin_dir_url( __FILE__ ) . 'js/fontawesome/all.js', array( 'jquery'), '5.6.3', true );
-		wp_enqueue_script( 'v4-shims', plugin_dir_url( __FILE__ ) . 'js/fontawesome/v4-shims.js', array( 'jquery'), '5.6.3', true );
+			wp_enqueue_script( 'chosen', plugin_dir_url( __FILE__ ) . 'js/chosen.jquery.min.js', array( 'jquery' ), $this->version, true );
+
+			wp_enqueue_script( 'font-awesome', plugin_dir_url( __FILE__ ) . 'js/fontawesome/all.js', array( 'jquery'), '5.6.3', true );
+			wp_enqueue_script( 'v4-shims', plugin_dir_url( __FILE__ ) . 'js/fontawesome/v4-shims.js', array( 'jquery'), '5.6.3', true );
+		}
 	}
 
     public function bttk_icon_list_enqueue(){
