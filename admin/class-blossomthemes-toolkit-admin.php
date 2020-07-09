@@ -104,7 +104,8 @@ class Blossomthemes_Toolkit_Admin {
 		 */
 		$screen = get_current_screen();
 
-		if ( $screen->post_type == 'blossom-portfolio' || $screen->id === "widgets" || $screen->id === "customize" ) {
+		if ( $screen->post_type == 'blossom-portfolio' || $screen->id === "widgets" || $screen->id === "customize" 
+		|| $screen->taxonomy == 'category' ) {
 			wp_enqueue_media();
 			wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/blossomthemes-toolkit-admin.js', array( 'jquery','wp-color-picker' ), $this->version, true );
 			wp_localize_script( $this->plugin_name, 'bttk_theme_toolkit_pro_uploader', array(

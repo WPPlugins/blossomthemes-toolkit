@@ -2,9 +2,9 @@
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: BlossomThemes Toolkit 2.1.8\n"
+"Project-Id-Version: BlossomThemes Toolkit 2.1.9\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2020-07-02 06:59:49+00:00\n"
+"POT-Creation-Date: 2020-07-08 09:30:19+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
@@ -19,54 +19,54 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "X-Generator: grunt-wp-i18n 1.0.3\n"
 
-#: admin/class-blossomthemes-toolkit-admin.php:111
+#: admin/class-blossomthemes-toolkit-admin.php:112
 #: includes/class-blossomthemes-toolkit-functions.php:124
 msgid "Upload"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:112
+#: admin/class-blossomthemes-toolkit-admin.php:113
 #: includes/class-blossomthemes-toolkit-functions.php:126
 msgid "Change"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:113
+#: admin/class-blossomthemes-toolkit-admin.php:114
 #: includes/class-blossomthemes-toolkit-functions.php:147
 msgid "Please upload valid image file."
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:116
+#: admin/class-blossomthemes-toolkit-admin.php:117
 msgid "Are you sure?"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:117
+#: admin/class-blossomthemes-toolkit-admin.php:118
 msgid "Select Categories"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:122
+#: admin/class-blossomthemes-toolkit-admin.php:123
 msgid "Are you sure you want to delete this Social Media?"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:172
+#: admin/class-blossomthemes-toolkit-admin.php:173
 msgid "Portfolio Template"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:216
-#: admin/class-blossomthemes-toolkit-admin.php:245
+#: admin/class-blossomthemes-toolkit-admin.php:217
+#: admin/class-blossomthemes-toolkit-admin.php:246
 msgid "Image"
-msgstr ""
-
-#: admin/class-blossomthemes-toolkit-admin.php:220
-#: admin/class-blossomthemes-toolkit-admin.php:256
-msgid "Add Image"
 msgstr ""
 
 #: admin/class-blossomthemes-toolkit-admin.php:221
 #: admin/class-blossomthemes-toolkit-admin.php:257
+msgid "Add Image"
+msgstr ""
+
+#: admin/class-blossomthemes-toolkit-admin.php:222
+#: admin/class-blossomthemes-toolkit-admin.php:258
 #: includes/class-blossomthemes-toolkit-functions.php:135
 msgid "Remove Image"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:351
+#: admin/class-blossomthemes-toolkit-admin.php:352
 #: includes/widgets/widget-advertisement.php:129
 #: includes/widgets/widget-client-logo.php:159
 #: includes/widgets/widget-cta.php:256
@@ -77,7 +77,7 @@ msgstr ""
 msgid "Upload Image"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:357
+#: admin/class-blossomthemes-toolkit-admin.php:358
 #: includes/widgets/widget-advertisement.php:137
 #: includes/widgets/widget-client-logo.php:162
 #: includes/widgets/widget-image-text.php:44
@@ -85,143 +85,143 @@ msgstr ""
 msgid "Featured Link"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:371
+#: admin/class-blossomthemes-toolkit-admin.php:372
 msgid "Question"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:373
+#: admin/class-blossomthemes-toolkit-admin.php:374
 msgid "Answer"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:390
+#: admin/class-blossomthemes-toolkit-admin.php:391
 msgid "Portfolio"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:391
+#: admin/class-blossomthemes-toolkit-admin.php:392
 msgid "Portfolio Post Type"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:398
+#: admin/class-blossomthemes-toolkit-admin.php:399
 msgid "Add New Portfolio"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:399
+#: admin/class-blossomthemes-toolkit-admin.php:400
 msgid "Portfolio Archives"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:400
+#: admin/class-blossomthemes-toolkit-admin.php:401
 msgid "Portfolio Attributes"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:401
+#: admin/class-blossomthemes-toolkit-admin.php:402
 msgid "Parent Portfolio:"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:402
+#: admin/class-blossomthemes-toolkit-admin.php:403
 msgid "All Portfolios"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:403
+#: admin/class-blossomthemes-toolkit-admin.php:404
 msgid "New Portfolio"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:404
+#: admin/class-blossomthemes-toolkit-admin.php:405
 msgid "Edit Portfolio"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:405
+#: admin/class-blossomthemes-toolkit-admin.php:406
 msgid "Update Portfolio"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:406
+#: admin/class-blossomthemes-toolkit-admin.php:407
 msgid "View Portfolio"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:407
+#: admin/class-blossomthemes-toolkit-admin.php:408
 msgid "View Portfolios"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:408
+#: admin/class-blossomthemes-toolkit-admin.php:409
 msgid "Search Portfolio"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:409
+#: admin/class-blossomthemes-toolkit-admin.php:410
 msgid "Not found"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:410
+#: admin/class-blossomthemes-toolkit-admin.php:411
 msgid "Not found in Trash"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:411
+#: admin/class-blossomthemes-toolkit-admin.php:412
 msgid "Featured Image"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:412
+#: admin/class-blossomthemes-toolkit-admin.php:413
 msgid "Set featured image"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:413
+#: admin/class-blossomthemes-toolkit-admin.php:414
 msgid "Remove featured image"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:414
+#: admin/class-blossomthemes-toolkit-admin.php:415
 msgid "Use as featured image"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:415
+#: admin/class-blossomthemes-toolkit-admin.php:416
 msgid "Insert into Portfolio"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:416
+#: admin/class-blossomthemes-toolkit-admin.php:417
 msgid "Uploaded to this Portfolio"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:417
+#: admin/class-blossomthemes-toolkit-admin.php:418
 msgid "Portfolios list"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:418
+#: admin/class-blossomthemes-toolkit-admin.php:419
 msgid "Portfolios list navigation"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:419
+#: admin/class-blossomthemes-toolkit-admin.php:420
 msgid "Filter Portfolios list"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:432
+#: admin/class-blossomthemes-toolkit-admin.php:433
 msgid "Portfolios Categories"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:487
+#: admin/class-blossomthemes-toolkit-admin.php:488
 msgid "Search Categories"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:488
+#: admin/class-blossomthemes-toolkit-admin.php:489
 msgid "All Categories"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:489
+#: admin/class-blossomthemes-toolkit-admin.php:490
 msgid "Parent Categories"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:490
+#: admin/class-blossomthemes-toolkit-admin.php:491
 msgid "Parent Categories:"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:491
+#: admin/class-blossomthemes-toolkit-admin.php:492
 msgid "Edit Categories"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:492
+#: admin/class-blossomthemes-toolkit-admin.php:493
 msgid "Update Categories"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:493
+#: admin/class-blossomthemes-toolkit-admin.php:494
 msgid "Add New Categories"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:494
+#: admin/class-blossomthemes-toolkit-admin.php:495
 msgid "New Categories Name"
 msgstr ""
 
@@ -1002,37 +1002,37 @@ msgstr ""
 msgid "https://blossomthemes.com/"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:393
+#: admin/class-blossomthemes-toolkit-admin.php:394
 msgctxt "Post Type General Name"
 msgid "Portfolios"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:394
+#: admin/class-blossomthemes-toolkit-admin.php:395
 msgctxt "Post Type Singular Name"
 msgid "Portfolio"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:395
+#: admin/class-blossomthemes-toolkit-admin.php:396
 msgctxt "admin menu"
 msgid "Portfolios"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:396
+#: admin/class-blossomthemes-toolkit-admin.php:397
 msgctxt "add new on admin bar"
 msgid "Portfolio"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:397
+#: admin/class-blossomthemes-toolkit-admin.php:398
 msgctxt "Portfolio"
 msgid "Add New"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:430
+#: admin/class-blossomthemes-toolkit-admin.php:431
 msgctxt "taxonomy general name"
 msgid "Portfolios Categories"
 msgstr ""
 
-#: admin/class-blossomthemes-toolkit-admin.php:431
+#: admin/class-blossomthemes-toolkit-admin.php:432
 msgctxt "taxonomy singular name"
 msgid "Portfolio Category"
 msgstr ""
