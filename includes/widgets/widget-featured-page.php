@@ -84,13 +84,13 @@ class BlossomTheme_Featured_Page_Widget extends WP_Widget {
                     <div class="text-holder">
                         <div class="featured_page_content">
                             <?php 
-                            if( isset( $show_page_content ) && $show_page_content!='' ){
+                            if( isset( $show_page_content ) && $show_page_content != '' ){
                                 echo apply_filters( 'the_content', $post_no->post_content );                                
                             }else{
                                 echo apply_filters( 'the_excerpt', get_the_excerpt( $post_no ) );                                
                             }
                             
-                            if( isset( $show_readmore ) && $show_readmore!='' ){ ?>
+                            if( isset( $show_readmore ) && $show_readmore != '' && ! $show_page_content ){ ?>
                                 <a href="<?php the_permalink( $post_no ); ?>" <?php echo $target;?> class="btn-readmore"><?php echo esc_html( $read_more );?></a>
                                 <?php
                             }

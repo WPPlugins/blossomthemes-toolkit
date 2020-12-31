@@ -30,7 +30,7 @@ class Blossomthemes_Toolkit_Activator {
 	 * @since    1.0.0
 	 */
 	public static function activate() {
-
+		update_option( 'bttk_queue_flush_rewrite_rules', 'yes' );
 	}
 
 }

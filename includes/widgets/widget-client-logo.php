@@ -152,15 +152,15 @@ class Blossom_Client_Logo_Widget extends WP_Widget {
 
         <div class="widget-client-logo-repeater" id="<?php echo esc_attr( $this->get_field_id( 'blossomcompanion-logo-repeater' ) ); ?>">
             <?php 
-            if(isset($instance['link'])){
-                foreach ( $instance['link'] as $key => $value) { ?>
+            if( isset( $image ) && $image !='' ){
+                foreach ( $instance['image'] as $key => $value ) { ?>
                     <div class="link-image-repeat"><span class="cross"><a href="javascript:void(0);"><i class="fa fa-times"></i></a></span>
                         
                         <?php $obj->bttk_get_image_field( $this->get_field_id( 'image['.$key.']' ), $this->get_field_name( 'image['.$key.']' ),  $instance['image'][$key], __( 'Upload Image', 'blossomthemes-toolkit' ) ); ?>
                         
                         <div class="widget-feat-link">
                             <label for="<?php echo esc_attr( $this->get_field_id( 'link['.$key.']' ) ); ?>"><?php esc_html_e( 'Featured Link', 'blossomthemes-toolkit' ); ?></label> 
-                            <input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'link['.$key.']' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'link['.$key.']' ) ); ?>" type="text" value="<?php echo esc_url( $value ); ?>" /> 
+                            <input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'link['.$key.']' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'link['.$key.']' ) ); ?>" type="text" value="<?php echo esc_url( $instance['link'][$key] ); ?>" /> 
                         </div>           
                     
                     </div>

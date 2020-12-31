@@ -73,7 +73,9 @@ class Blossomthemes_Toolkit_Public {
 		 * class.
 		 */
 
-		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/blossomthemes-toolkit-public.min.css', array(), $this->version, 'all' );
+		$min_prefix    = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
+
+		wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/blossomthemes-toolkit-public' . $min_prefix . '.css', array(), $this->version, 'all' );
 	}
 
 	/**
@@ -95,13 +97,15 @@ class Blossomthemes_Toolkit_Public {
 		 * class.
 		 */
 
+		$min_prefix    = ( defined( 'SCRIPT_DEBUG' ) && SCRIPT_DEBUG ) ? '' : '.min';
+
         $isotope = apply_filters('bttk_isotope_enqueue',true);
 		if($isotope == true)
 		{
         	wp_enqueue_script( 'isotope-pkgd', plugin_dir_url( __FILE__ ) . 'js/isotope.pkgd.min.js', array( 'jquery'), '3.0.5', true );
         }
     			
-        wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/blossomthemes-toolkit-public.min.js', array( 'jquery', 'masonry' ), $this->version, true );
+        wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/blossomthemes-toolkit-public' . $min_prefix . '.js', array( 'jquery', 'masonry' ), $this->version, true );
 
         $all = apply_filters('bttk_all_enqueue',true);
 		if($all == true)

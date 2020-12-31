@@ -467,7 +467,10 @@ class Blossomthemes_Toolkit_Admin {
 				'rewrite'               => $value['rewrite'],
 			);
 			register_post_type( $key, $args );
-			flush_rewrite_rules();
+			if ( 'yes' === get_option( 'bttk_queue_flush_rewrite_rules' ) ) {
+				update_option( 'bttk_queue_flush_rewrite_rules', 'no' );
+				flush_rewrite_rules();
+			}
 		}
 	}
 

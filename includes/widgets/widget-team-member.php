@@ -86,13 +86,13 @@ class BlossomThemes_Toolkit_Team_Member_Widget extends WP_Widget {
                     ?>                              
                     </div>
                     <ul class="social-profile">
-                        <?php if( isset( $linkedin ) && $linkedin!='' ) { echo '<li><a '.$target.' href="'.esc_url($linkedin).'"><i class="fa fa-linkedin"></i></a></li>'; }?>
-                        <?php if( isset( $twitter ) && $twitter!='' ) { echo '<li><a '.$target.' href="'.esc_url($twitter).'"><i class="fa fa-twitter"></i></a></li>'; }?>
-                        <?php if( isset( $facebook ) && $facebook!='' ) { echo '<li><a '.$target.' href="'.esc_url($facebook).'"><i class="fa fa-facebook"></i></a></li>'; }?>
-                        <?php if( isset( $instagram ) && $instagram!='' ) { echo '<li><a '.$target.' href="'.esc_url($instagram).'"><i class="fa fa-instagram"></i></a></li>'; }?>
-                        <?php if( isset( $youtube ) && $youtube!='' ) { echo '<li><a '.$target.' href="'.esc_url($youtube).'"><i class="fa fa-youtube"></i></a></li>'; }?>
-                        <?php if( isset( $dribbble ) && $dribbble!='' ) { echo '<li><a '.$target.' href="'.esc_url($dribbble).'"><i class="fa fa-dribbble"></i></a></li>'; }?>
-                        <?php if( isset( $behance ) && $behance!='' ) { echo '<li><a '.$target.' href="'.esc_url($behance).'"><i class="fa fa-behance"></i></a></li>'; }?>
+                        <?php if( isset( $linkedin ) && $linkedin!='' ) { echo '<li><a '.$target.' href="'.esc_url($linkedin).'"><i class="fab fa-linkedin"></i></a></li>'; }?>
+                        <?php if( isset( $twitter ) && $twitter!='' ) { echo '<li><a '.$target.' href="'.esc_url($twitter).'"><i class="fab fa-twitter"></i></a></li>'; }?>
+                        <?php if( isset( $facebook ) && $facebook!='' ) { echo '<li><a '.$target.' href="'.esc_url($facebook).'"><i class="fab fa-facebook"></i></a></li>'; }?>
+                        <?php if( isset( $instagram ) && $instagram!='' ) { echo '<li><a '.$target.' href="'.esc_url($instagram).'"><i class="fab fa-instagram"></i></a></li>'; }?>
+                        <?php if( isset( $youtube ) && $youtube!='' ) { echo '<li><a '.$target.' href="'.esc_url($youtube).'"><i class="fab fa-youtube"></i></a></li>'; }?>
+                        <?php if( isset( $dribbble ) && $dribbble!='' ) { echo '<li><a '.$target.' href="'.esc_url($dribbble).'"><i class="fab fa-dribbble"></i></a></li>'; }?>
+                        <?php if( isset( $behance ) && $behance!='' ) { echo '<li><a '.$target.' href="'.esc_url($behance).'"><i class="fab fa-behance"></i></a></li>'; }?>
                     </ul>
                 </div>
             </div>
@@ -115,13 +115,13 @@ class BlossomThemes_Toolkit_Team_Member_Widget extends WP_Widget {
                     ?>                              
                     </div>
                     <ul class="social-profile">
-                        <?php if( isset( $linkedin ) && $linkedin!='' ) { echo '<li><a '.$target.' href="'.esc_url($linkedin).'"><i class="fa fa-linkedin"></i></a></li>'; }?>
-                        <?php if( isset( $twitter ) && $twitter!='' ) { echo '<li><a '.$target.' href="'.esc_url($twitter).'"><i class="fa fa-twitter"></i></a></li>'; }?>
-                        <?php if( isset( $facebook ) && $facebook!='' ) { echo '<li><a '.$target.' href="'.esc_url($facebook).'"><i class="fa fa-facebook"></i></a></li>'; }?>
-                        <?php if( isset( $instagram ) && $instagram!='' ) { echo '<li><a '.$target.' href="'.esc_url($instagram).'"><i class="fa fa-instagram"></i></a></li>'; }?>
-                        <?php if( isset( $youtube ) && $youtube!='' ) { echo '<li><a '.$target.' href="'.esc_url($youtube).'"><i class="fa fa-youtube"></i></a></li>'; }?>
-                        <?php if( isset( $dribbble ) && $dribbble!='' ) { echo '<li><a '.$target.' href="'.esc_url($dribbble).'"><i class="fa fa-dribbble"></i></a></li>'; }?>
-                        <?php if( isset( $behance ) && $behance!='' ) { echo '<li><a '.$target.' href="'.esc_url($behance).'"><i class="fa fa-behance"></i></a></li>'; }?>
+                        <?php if( isset( $linkedin ) && $linkedin!='' ) { echo '<li><a '.$target.' href="'.esc_url($linkedin).'"><i class="fab fa-linkedin"></i></a></li>'; }?>
+                        <?php if( isset( $twitter ) && $twitter!='' ) { echo '<li><a '.$target.' href="'.esc_url($twitter).'"><i class="fab fa-twitter"></i></a></li>'; }?>
+                        <?php if( isset( $facebook ) && $facebook!='' ) { echo '<li><a '.$target.' href="'.esc_url($facebook).'"><i class="fab fa-facebook"></i></a></li>'; }?>
+                        <?php if( isset( $instagram ) && $instagram!='' ) { echo '<li><a '.$target.' href="'.esc_url($instagram).'"><i class="fab fa-instagram"></i></a></li>'; }?>
+                        <?php if( isset( $youtube ) && $youtube!='' ) { echo '<li><a '.$target.' href="'.esc_url($youtube).'"><i class="fab fa-youtube"></i></a></li>'; }?>
+                        <?php if( isset( $dribbble ) && $dribbble!='' ) { echo '<li><a '.$target.' href="'.esc_url($dribbble).'"><i class="fab fa-dribbble"></i></a></li>'; }?>
+                        <?php if( isset( $behance ) && $behance!='' ) { echo '<li><a '.$target.' href="'.esc_url($behance).'"><i class="fab fa-behance"></i></a></li>'; }?>
                     </ul>
                 </div>
                 <a href="javascript:void(0);" class="close_popup"></a>
