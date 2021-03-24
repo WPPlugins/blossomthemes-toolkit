@@ -50,7 +50,7 @@ class Blossom_Client_Logo_Widget extends WP_Widget {
             $class = "black-white";
         }
 
-        $target = 'target="_blank"';
+        $target = 'rel="noopener noexternal" target="_blank"';
         if( isset( $instance['target'] ) && $instance['target'] != '' ){
             $target = 'target="_self"';
         }
@@ -75,7 +75,7 @@ class Blossom_Client_Logo_Widget extends WP_Widget {
                                     $image_id = $obj->bttk_get_attachment_id( $instance['image'][$key] );
                                 }
                                 // retrieve the thumbnail size of our image
-                                $cl_img_size = apply_filters('bttk_cl_img_size','post-slider-thumb-size');
+                                $cl_img_size = apply_filters('bttk_cl_img_size','full');
                                 ?>
                                 <div class="image-holder <?php echo esc_attr( $class ); ?>">
                                     <?php

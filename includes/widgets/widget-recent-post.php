@@ -46,7 +46,7 @@ class Bttk_Recent_Post extends WP_Widget {
 
         $target = 'target="_self"';
         if( isset($instance['target']) && $instance['target']!='' ){
-            $target = 'target="_blank"';
+            $target = 'rel="noopener noexternal" target="_blank"';
         }
 
         $obj = new BlossomThemes_Toolkit_Functions;

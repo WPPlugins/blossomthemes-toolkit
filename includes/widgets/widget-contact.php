@@ -140,7 +140,7 @@ class Bttk_Contact_Social_Links extends WP_Widget {
                                     }
                                     ?>
                                     <li class="bttk-contact-social-icon-wrap">
-                                        <a <?php if( isset( $instance['target'] ) && $instance['target'] == '1' ){ echo "target=_blank"; } ?> href="<?php echo esc_url( $instance['social'][$value] );?>">
+                                        <a <?php if( isset( $instance['target'] ) && $instance['target'] == '1' ){ echo "rel=noopener target=_blank"; } ?> href="<?php echo esc_url( $instance['social'][$value] );?>">
                                             <span class="bttk-contact-social-links-field-handle"><i class="<?php echo esc_attr( $class );?>"></i></span>
                                         </a>
                                     </li>

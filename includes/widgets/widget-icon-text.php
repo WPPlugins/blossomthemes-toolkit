@@ -44,7 +44,7 @@ class BlossomThemes_Toolkit_Icon_Text_Widget extends WP_Widget {
         $image     = ! empty( $instance['image'] ) ? $instance['image'] : '';
         $link      = ! empty( $instance['link'] ) ? $instance['link'] : '';
         $more_text = ! empty( $instance['more_text'] ) ? $instance['more_text'] : '';
-        $target = 'target="_blank"';
+        $target = 'rel="noopener noexternal" target="_blank"';
         if( isset($instance['target']) && $instance['target']!='' ){
             $target = 'target="_self"';
         }

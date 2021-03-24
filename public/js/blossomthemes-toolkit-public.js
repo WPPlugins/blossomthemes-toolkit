@@ -24,7 +24,7 @@ jQuery(document).ready(function($) {
 		}
 	});
 	$('.faq-answer').slideUp();
-	$('.toggle').click(function(e) {
+	$('.toggle').on ('click', function(e) {
 	  	e.preventDefault();
 	  
 	    var $this = $(this);

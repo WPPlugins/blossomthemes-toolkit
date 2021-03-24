@@ -55,7 +55,7 @@ class BlossomTheme_Featured_Page_Widget extends WP_Widget {
         
         $post_no = get_post($page_list); 
         
-        $target = 'target="_blank"';
+        $target = 'rel="noopener noexternal" target="_blank"';
         if( isset($instance['target']) && $instance['target']!='' )
         {
             $target = 'target="_self"';
@@ -85,7 +85,7 @@ class BlossomTheme_Featured_Page_Widget extends WP_Widget {
                         <div class="featured_page_content">
                             <?php 
                             if( isset( $show_page_content ) && $show_page_content != '' ){
-                                echo apply_filters( 'the_content', $post_no->post_content );                                
+                                echo do_shortcode( $post_no->post_content );                                
                             }else{
                                 echo apply_filters( 'the_excerpt', get_the_excerpt( $post_no ) );                                
                             }

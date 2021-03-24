@@ -75,7 +75,10 @@ class Blossomthemes_Toolkit_Admin {
 
 		$screen = get_current_screen();
 
-		if ( $screen->post_type == 'blossom-portfolio' || $screen->id === "widgets" || $screen->id === "customize" ) {
+		$post_types = array( 'blossom-portfolio', 'post', 'page' );
+		$page_ids   = array( 'widgets', 'customize' );
+
+		if ( in_array( $screen->post_type, $post_types ) || in_array( $screen->id, $page_ids ) ) {
 			wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/blossomthemes-toolkit-admin.css', array(), $this->version, 'all' );
 			wp_enqueue_style( 'chosen', plugin_dir_url( __FILE__ ) . 'css/chosen.min.css', array(), $this->version, 'all' );
 			wp_enqueue_style( 'wp-color-picker' ); 
@@ -104,8 +107,10 @@ class Blossomthemes_Toolkit_Admin {
 		 */
 		$screen = get_current_screen();
 
-		if ( $screen->post_type == 'blossom-portfolio' || $screen->id === "widgets" || $screen->id === "customize" 
-		|| $screen->taxonomy == 'category' ) {
+		$post_types = array( 'blossom-portfolio', 'post', 'page' );
+		$page_ids   = array( 'widgets', 'customize' );
+
+		if ( in_array( $screen->post_type, $post_types ) || in_array( $screen->id, $page_ids ) ) {
 			wp_enqueue_media();
 			wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/blossomthemes-toolkit-admin.js', array( 'jquery','wp-color-picker' ), $this->version, true );
 			wp_localize_script( $this->plugin_name, 'bttk_theme_toolkit_pro_uploader', array(

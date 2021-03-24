@@ -50,7 +50,7 @@ class BlossomThemes_Toolkit_Team_Member_Widget extends WP_Widget {
         $behance     = ! empty( $instance['behance'] ) ? $instance['behance'] : '';
         $image       = ! empty( $instance['image'] ) ? $instance['image'] : '';
 
-        $target = 'target="_blank"';
+        $target = 'rel="noopener noexternal" target="_blank"';
         if( isset($instance['target']) && $instance['target']!='' ){
             $target = 'target="_self"';
         }
@@ -136,12 +136,12 @@ class BlossomThemes_Toolkit_Team_Member_Widget extends WP_Widget {
         </style>
         <script>
             jQuery(document).ready(function($) {
-              $('.bttk-team-holder').click(function(){
+              $('.bttk-team-holder').on('click', function(){
                 $(this).siblings('.bttk-team-holder-modal').addClass('show');
                 $(this).siblings('.bttk-team-holder-modal').css('display', 'block');
               });
 
-              $('.close_popup').click(function(){
+              $('.close_popup').on('click',function(){
                 $(this).parent('.bttk-team-holder-modal').removeClass('show');
                 $(this).parent().css('display', 'none');
               }); 

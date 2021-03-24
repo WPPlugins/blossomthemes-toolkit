@@ -74,7 +74,7 @@ class Bttk_Image_Text_Widget extends WP_Widget {
         $it_img_size = apply_filters( 'bttk_it_img_size', 'post-slider-thumb-size' );
         $title   = ! empty( $instance['title'] ) ? $instance['title'] : '' ;	
 
-        $target = 'target="_blank"';
+        $target = 'rel="noopener noexternal" target="_blank"';
         if( isset( $instance['target'] ) && $instance['target']!='' ){
             $target = 'target="_self"';
         }	

@@ -49,7 +49,7 @@ class Bttk_Advertisement_Widget extends WP_Widget {
             if ( !filter_var( $image, FILTER_VALIDATE_URL ) === false ) {
                 $attachment_id = $obj->bttk_get_attachment_id( $image );
             }
-            $icon_img_size = apply_filters( 'bttk_ad_img_size', 'thumbnail' );   
+            $icon_img_size = apply_filters( 'bttk_ad_img_size', 'full' );   
         }else{
         	$code = $code;
         }
@@ -67,7 +67,7 @@ class Bttk_Advertisement_Widget extends WP_Widget {
                     <?php if( $image &&  $ad_option == 'photo' ){ ?>
                         <div class="icon-holder">
                             <?php
-                            $target = 'target="_blank"';
+                            $target = 'rel="noopener noexternal" target="_blank"';
                             if( isset( $instance['target'] ) && $instance['target'] !='' ){
                                 $target = 'target="_self"';
                             }
@@ -164,7 +164,7 @@ class Bttk_Advertisement_Widget extends WP_Widget {
                 }
             });
 
-            $(".ad-option").change(function () {
+            $(".ad-option").on("change",function () {
                if( $(this).val() == "text" )
                {
                     $(this).parent().next(".widget-upload").hide();

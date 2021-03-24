@@ -33,7 +33,7 @@ class Bttk_Custom_Categories extends WP_Widget {
 
 		$target = 'target="_self"';
         if( isset( $instance['target'] ) && $instance['target'] !='' ){
-            $target = 'target="_blank"';
+            $target = 'rel="noopener noexternal" target="_blank"';
         }
 
 		if( $title ) echo $args['before_title'] . apply_filters( 'widget_title', $title, $instance, $this->id_base ) . $args['after_title'];

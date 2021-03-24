@@ -114,7 +114,7 @@ class Bttk_Social_Links extends WP_Widget {
                                 }
                                 ?>
                                 <li class="bttk-social-icon-wrap">
-                                    <a title="<?php echo esc_attr( $instance['social'][$value] );?>" <?php if( isset( $instance['target'] ) && $instance['target']=='1' ){ echo "target=_blank"; } ?> href="<?php echo esc_url( $instance['social'][$value] );?>">
+                                    <a title="<?php echo esc_attr( $instance['social'][$value] );?>" <?php if( isset( $instance['target'] ) && $instance['target']=='1' ){ echo "rel=noopener target=_blank"; } ?> href="<?php echo esc_url( $instance['social'][$value] );?>">
                                         <span class="bttk-social-links-field-handle"><i class="<?php echo esc_attr( $class );?>"></i></span>
                                     </a>
                                 </li>

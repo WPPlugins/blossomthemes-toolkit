@@ -77,7 +77,7 @@ class BlossomThemes_Toolkit_Cta extends WP_Widget {
 
         $target = 'target="_self"';
         if( isset($instance['target']) && $instance['target']!='' ){
-            $target = 'target="_blank"';
+            $target = 'rel="noopener noexternal" target="_blank"';
         }
 
         echo $args['before_widget'];
@@ -257,7 +257,7 @@ class BlossomThemes_Toolkit_Cta extends WP_Widget {
     echo 
     '<script>
     jQuery(document).ready(function($){
-        $(".cta-button-number").change(function() {
+        $(".cta-button-number").on("change",function() {
             if( $(this).val()== 2 )
             {
                 $(this).parent().siblings(".button-one-info, .button-two-info").show();

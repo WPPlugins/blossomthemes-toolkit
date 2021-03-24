@@ -152,11 +152,11 @@ class Bttk_Author_Bio extends WP_Widget {
 
         
         if( $attachment_id ){
-            $author_bio_img_size = apply_filters('author_bio_img_size','medium');
+            $author_bio_img_size = apply_filters('author_bio_img_size','full');
         }
 
         if( $author_image_id ){
-            $author_img_size = apply_filters('author_bio_img_size','medium');
+            $author_img_size = apply_filters('author_bio_img_size','full');
         }
                 
         echo $args['before_widget'];
@@ -188,7 +188,7 @@ class Bttk_Author_Bio extends WP_Widget {
                 <?php }
                 else{ echo '<div class="text-signature">'.esc_html( $signaturetext ).'</div>';}?>                
                 <?php if( $link && $label ){ ?>
-                    <a <?php if( isset( $instance['target'] ) && $instance['target']=='1' ){ echo "target=_blank"; } ?> href="<?php echo esc_url( $link ); ?>" class="readmore"><?php echo esc_html( $label );?></a>
+                    <a <?php if( isset( $instance['target'] ) && $instance['target']=='1' ){ echo "rel=noopener target=_blank"; } ?> href="<?php echo esc_url( $link ); ?>" class="readmore"><?php echo esc_html( $label );?></a>
                 <?php } ?>
 
     	        <div class="author-bio-socicons">
@@ -216,7 +216,7 @@ class Bttk_Author_Bio extends WP_Widget {
                                     }
                                     ?>
                 		            <li class="social-share-list">
-                		                <a <?php if( isset( $instance['target'] ) && $instance['target'] == '1' ){ echo "target=_blank"; } ?> href="<?php echo esc_url( $instance['socicon'][$value] );?>">
+                		                <a <?php if( isset( $instance['target'] ) && $instance['target'] == '1' ){ echo "rel=noopener target=_blank"; } ?> href="<?php echo esc_url( $instance['socicon'][$value] );?>">
                                             <i class="<?php echo esc_attr( $class );?>"></i>
                                         </a>
                 		                
@@ -289,7 +289,7 @@ class Bttk_Author_Bio extends WP_Widget {
                 }
             });
 
-            $(".author-image").change(function () {
+            $(".author-image").on("change", function () {
                if( $(this).val() == "gravatar" )
                {
                     $(this).parent().next(".widget-upload").hide();
@@ -318,7 +318,7 @@ class Bttk_Author_Bio extends WP_Widget {
                 }
             });
 
-            $(".author-signature").change(function () {
+            $(".author-signature").on("change",function () {
                if( $(this).val() == "text" )
                {
                     $(this).parent().next(".widget-upload").hide();
@@ -358,7 +358,7 @@ class Bttk_Author_Bio extends WP_Widget {
             <label for="<?php echo esc_attr( $this->get_field_id( 'email' ) ); ?>"><?php esc_html_e( 'Author Email', 'blossomthemes-toolkit' ); ?></label> 
             <input class="widefat" id="<?php echo esc_attr( $this->get_field_id( 'email' ) ); ?>" name="<?php echo esc_attr( $this->get_field_name( 'email' ) ); ?>" type="text" value="<?php echo esc_attr( $email ); ?>" />
         </p>
-        <div class="widget-side-note" class="example-text"><?php $link1 = '<a href="http://en.gravatar.com/" target="_blank">Gravatar</a>'; echo sprintf( __( 'You can show your %1$s image instead of manually uploading your photo. Just add your gravatar registered email address here.','blossomthemes-toolkit'), $link1 );?></div>
+        <div class="widget-side-note" class="example-text"><?php $link1 = '<a href="http://en.gravatar.com/" rel="noopener noexternal" target="_blank">Gravatar</a>'; echo sprintf( __( 'You can show your %1$s image instead of manually uploading your photo. Just add your gravatar registered email address here.','blossomthemes-toolkit'), $link1 );?></div>
         
         <p>
             <label for="<?php echo esc_attr( $this->get_field_id( 'content' ) ); ?>"><?php esc_html_e( 'Description', 'blossomthemes-toolkit' ); ?></label>

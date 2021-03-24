@@ -102,7 +102,7 @@ class bttk_snapcode_widget extends WP_Widget {
 			<input type="text" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" value="<?php if (isset($instance['title'])) echo esc_attr($instance['title']); ?>" class="widefat" />
 		</p>
 		
-		<p><?php _e('Step 1. Download your Snapcode PNG image from','blossomthemes-toolkit');?> <a href="https://accounts.snapchat.com/accounts/snapcodes?type=png" target="_blank"><?php _e('this link','blossomthemes-toolkit');?></a>.</p>
+		<p><?php _e('Step 1. Download your Snapcode PNG image from','blossomthemes-toolkit');?> <a href="https://accounts.snapchat.com/accounts/snapcodes?type=png" rel="nofollow" target="_blank"><?php _e('this link','blossomthemes-toolkit');?></a>.</p>
 		<p><?php _e('Step 2. Upload your Snapcode PNG image using the button below.','blossomthemes-toolkit');?></p>
 
 		<p>

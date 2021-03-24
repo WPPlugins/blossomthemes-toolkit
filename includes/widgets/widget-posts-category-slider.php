@@ -37,7 +37,7 @@ class bttk_posts_category_slider_widget extends WP_Widget {
 		$target = ' target="_self"';
         
         if( isset($instance['target']) && $instance['target']!='' ){
-            $target = ' target="_blank"';
+            $target = ' rel="noopener noexternal" target="_blank"';
         }
 		// before and after widget arguments are defined by themes
 		echo $args['before_widget'];
@@ -73,7 +73,7 @@ class bttk_posts_category_slider_widget extends WP_Widget {
         echo '<div id="sync1-'. esc_attr( absint( $ran ) ) . '" class="owl-carousel owl-theme">';
             $catquery = new WP_Query( 'cat='.$category.'&posts_per_page='.$slides );
             while( $catquery->have_posts() ) : $catquery->the_post(); 
-                $category_img_size = apply_filters( 'bttk_category_img_size', 'post-slider-thumb-size' ); ?>
+                $category_img_size = apply_filters( 'bttk_category_img_size', 'post-category-slider-size' ); ?>
 				<div class="item">
 					<a href="<?php the_permalink();?>" class="post-thumbnail"<?php echo $target;?>>
 						<?php 

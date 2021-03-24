@@ -122,7 +122,7 @@ class Bttk_Popular_Post extends WP_Widget {
             $target = 'target="_self"';
             if( isset($instance['target']) && $instance['target']!='' )
             {
-                $target = 'target="_blank"';
+                $target = 'rel="noopener noexternal" target="_blank"';
             }
             ?>
             <ul class="<?php echo esc_attr( $style );?>">

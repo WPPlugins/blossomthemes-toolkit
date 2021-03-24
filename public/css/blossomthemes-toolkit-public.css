@@ -713,6 +713,13 @@
  	text-align: center;
  }
 
+/*================================
+ client logo widget style
+================================*/
+.widget_blossom_client_logo_widget .image-holder img{
+    max-width: 190px;
+}
+
  /** Portfolio */
  .portfolio-holder .portfolio-sorting {
  	text-align: center;
