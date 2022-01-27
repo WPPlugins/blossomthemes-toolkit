@@ -181,12 +181,15 @@ class Bttk_Author_Bio extends WP_Widget {
                     <?php echo wpautop( wp_kses_post( $content ) ); ?>
                 </div>
                 <?php
-                if( $signature_option == 'photo' && $attachment_id != '' ){ ?>
-                    <div class="signature-holder">
-                        <?php echo wp_get_attachment_image( $attachment_id, $author_bio_img_size, false, array( 'alt' => esc_html( $title ))); ?>
-                    </div>
-                <?php }
-                else{ echo '<div class="text-signature">'.esc_html( $signaturetext ).'</div>';}?>                
+                    if( $signature_option == 'photo' && $attachment_id != '' ){ ?>
+                        <div class="signature-holder">
+                            <?php echo wp_get_attachment_image( $attachment_id, $author_bio_img_size, false, array( 'alt' => esc_html( $title ))); ?>
+                        </div>
+                    <?php }
+                    elseif( $signaturetext ) { 
+                        echo '<div class="text-signature">'.esc_html( $signaturetext ).'</div>';
+                    }
+                ?>                
                 <?php if( $link && $label ){ ?>
                     <a <?php if( isset( $instance['target'] ) && $instance['target']=='1' ){ echo "rel=noopener target=_blank"; } ?> href="<?php echo esc_url( $link ); ?>" class="readmore"><?php echo esc_html( $label );?></a>
                 <?php } ?>

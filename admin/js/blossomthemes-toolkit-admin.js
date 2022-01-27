@@ -774,4 +774,13 @@ jQuery(document).ready(function ($) {
   }
 
   jQuery(document).on("widget-added widget-updated", onFormUpdate);
+
+  $(document).on("change", ".cta-button-number", function (e) {
+    if ($(this).val() == 2) {
+      $(this).parent().siblings(".button-one-info, .button-two-info").show();
+    }
+    else {
+      $(this).parent().siblings(".button-two-info").fadeOut();
+    }
+  });
 });

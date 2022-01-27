@@ -1,14 +1,14 @@
-# Copyright (C) 2021 blossomthemes
+# Copyright (C) 2022 blossomthemes
 # This file is distributed under the GPL-2.0+.
 msgid ""
 msgstr ""
-"Project-Id-Version: BlossomThemes Toolkit 2.2.1\n"
+"Project-Id-Version: BlossomThemes Toolkit 2.2.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2021-03-24 06:27:21+00:00\n"
+"POT-Creation-Date: 2022-01-27 09:01:53+00:00\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"PO-Revision-Date: 2021-MO-DA HO:MI+ZONE\n"
+"PO-Revision-Date: 2022-MO-DA HO:MI+ZONE\n"
 "Last-Translator: WP Travel Engine\n"
 "Language-Team: \n"
 "X-Poedit-KeywordsList: "
@@ -250,7 +250,7 @@ msgid "An Advertisement Widget."
 msgstr ""
 
 #: includes/widgets/widget-advertisement.php:117
-#: includes/widgets/widget-author-bio.php:338
+#: includes/widgets/widget-author-bio.php:341
 #: includes/widgets/widget-client-logo.php:137
 #: includes/widgets/widget-contact.php:242 includes/widgets/widget-cta.php:192
 #: includes/widgets/widget-facebook-page.php:107
@@ -258,7 +258,7 @@ msgstr ""
 #: includes/widgets/widget-image-text.php:153
 #: includes/widgets/widget-popular-post.php:218
 #: includes/widgets/widget-recent-post.php:149
-#: includes/widgets/widget-socialmedia.php:211
+#: includes/widgets/widget-socialmedia.php:214
 #: includes/widgets/widget-stat-counter.php:131
 #: includes/widgets/widget-twitter-feeds.php:139
 msgid "Title"
@@ -274,8 +274,8 @@ msgid "Ad Code"
 msgstr ""
 
 #: includes/widgets/widget-advertisement.php:126
-#: includes/widgets/widget-author-bio.php:352
-#: includes/widgets/widget-author-bio.php:373
+#: includes/widgets/widget-author-bio.php:355
+#: includes/widgets/widget-author-bio.php:376
 msgid "Uploaded Photo"
 msgstr ""
 
@@ -297,11 +297,11 @@ msgid "An Author Bio Widget"
 msgstr ""
 
 #: includes/widgets/widget-author-bio.php:100
-#: includes/widgets/widget-author-bio.php:428
+#: includes/widgets/widget-author-bio.php:431
 #: includes/widgets/widget-contact.php:60
 #: includes/widgets/widget-contact.php:301
 #: includes/widgets/widget-socialmedia.php:60
-#: includes/widgets/widget-socialmedia.php:248
+#: includes/widgets/widget-socialmedia.php:251
 msgid "Social Icon"
 msgstr ""
 
@@ -312,86 +312,86 @@ msgid "Search Social Icons"
 msgstr ""
 
 #: includes/widgets/widget-author-bio.php:103
-#: includes/widgets/widget-author-bio.php:431
+#: includes/widgets/widget-author-bio.php:434
 #: includes/widgets/widget-contact.php:63
 #: includes/widgets/widget-contact.php:304
 #: includes/widgets/widget-socialmedia.php:63
-#: includes/widgets/widget-socialmedia.php:251
+#: includes/widgets/widget-socialmedia.php:254
 msgid "Link"
 msgstr ""
 
-#: includes/widgets/widget-author-bio.php:343
+#: includes/widgets/widget-author-bio.php:346
 msgid "Author Name"
 msgstr ""
 
-#: includes/widgets/widget-author-bio.php:348
+#: includes/widgets/widget-author-bio.php:351
 msgid "Display photo from:"
 msgstr ""
 
-#: includes/widgets/widget-author-bio.php:350
+#: includes/widgets/widget-author-bio.php:353
 msgid "Gravatar"
 msgstr ""
 
-#: includes/widgets/widget-author-bio.php:355
+#: includes/widgets/widget-author-bio.php:358
 msgid "Upload Author Image"
 msgstr ""
 
-#: includes/widgets/widget-author-bio.php:358
+#: includes/widgets/widget-author-bio.php:361
 msgid "Author Email"
 msgstr ""
 
-#: includes/widgets/widget-author-bio.php:361
+#: includes/widgets/widget-author-bio.php:364
 msgid ""
 "You can show your %1$s image instead of manually uploading your photo. Just "
 "add your gravatar registered email address here."
 msgstr ""
 
-#: includes/widgets/widget-author-bio.php:364
+#: includes/widgets/widget-author-bio.php:367
 #: includes/widgets/widget-contact.php:247 includes/widgets/widget-cta.php:197
 #: includes/widgets/widget-icon-text.php:117
 #: includes/widgets/widget-team-member.php:190
 msgid "Description"
 msgstr ""
 
-#: includes/widgets/widget-author-bio.php:369
+#: includes/widgets/widget-author-bio.php:372
 msgid "Display Signature from:"
 msgstr ""
 
-#: includes/widgets/widget-author-bio.php:371
+#: includes/widgets/widget-author-bio.php:374
 msgid "Text"
 msgstr ""
 
-#: includes/widgets/widget-author-bio.php:376
+#: includes/widgets/widget-author-bio.php:379
 msgid "Upload Signature Image"
 msgstr ""
 
-#: includes/widgets/widget-author-bio.php:380
+#: includes/widgets/widget-author-bio.php:383
 msgid "Signature Text"
 msgstr ""
 
-#: includes/widgets/widget-author-bio.php:384
+#: includes/widgets/widget-author-bio.php:387
 msgid "Button Label"
 msgstr ""
 
-#: includes/widgets/widget-author-bio.php:389
+#: includes/widgets/widget-author-bio.php:392
 msgid "Button Link"
 msgstr ""
 
-#: includes/widgets/widget-author-bio.php:396
+#: includes/widgets/widget-author-bio.php:399
 #: includes/widgets/widget-popular-post.php:260
 #: includes/widgets/widget-posts-category-slider.php:249
 #: includes/widgets/widget-recent-post.php:184
-#: includes/widgets/widget-socialmedia.php:216
+#: includes/widgets/widget-socialmedia.php:219
 msgid "Open in New Tab"
 msgstr ""
 
-#: includes/widgets/widget-author-bio.php:445
+#: includes/widgets/widget-author-bio.php:448
 msgid "Add Social Profile"
 msgstr ""
 
-#: includes/widgets/widget-author-bio.php:446
+#: includes/widgets/widget-author-bio.php:449
 #: includes/widgets/widget-contact.php:320
-#: includes/widgets/widget-socialmedia.php:267
+#: includes/widgets/widget-socialmedia.php:270
 msgid ""
 "Click on the above button to add social media icons. You can also change "
 "the order of the social icons."
@@ -438,7 +438,7 @@ msgid "Open Social Links in New Tab"
 msgstr ""
 
 #: includes/widgets/widget-contact.php:319
-#: includes/widgets/widget-socialmedia.php:266
+#: includes/widgets/widget-socialmedia.php:269
 msgid "Add Social Icon"
 msgstr ""
 
@@ -514,7 +514,7 @@ msgstr ""
 #: includes/widgets/widget-custom-categories.php:116
 #: includes/widgets/widget-pinterest.php:69
 #: includes/widgets/widget-posts-category-slider.php:212
-#: includes/widgets/widget-snapchat.php:101
+#: includes/widgets/widget-snapchat.php:106
 msgid "Title:"
 msgstr ""
 
@@ -813,35 +813,35 @@ msgstr ""
 msgid "Display your Snapchat Snapcode."
 msgstr ""
 
-#: includes/widgets/widget-snapchat.php:52
+#: includes/widgets/widget-snapchat.php:57
 msgid "Please upload your Snapchat image."
 msgstr ""
 
-#: includes/widgets/widget-snapchat.php:71
+#: includes/widgets/widget-snapchat.php:76
 msgid "Follow <b>%s</b> on Snapchat!"
 msgstr ""
 
-#: includes/widgets/widget-snapchat.php:105
+#: includes/widgets/widget-snapchat.php:110
 msgid "Step 1. Download your Snapcode PNG image from"
 msgstr ""
 
-#: includes/widgets/widget-snapchat.php:105
+#: includes/widgets/widget-snapchat.php:110
 msgid "this link"
 msgstr ""
 
-#: includes/widgets/widget-snapchat.php:106
+#: includes/widgets/widget-snapchat.php:111
 msgid "Step 2. Upload your Snapcode PNG image using the button below."
 msgstr ""
 
-#: includes/widgets/widget-snapchat.php:118
+#: includes/widgets/widget-snapchat.php:123
 msgid "Upload Snapchat Image"
 msgstr ""
 
-#: includes/widgets/widget-snapchat.php:124
+#: includes/widgets/widget-snapchat.php:129
 msgid "Snapchat Account Name:"
 msgstr ""
 
-#: includes/widgets/widget-snapchat.php:125
+#: includes/widgets/widget-snapchat.php:130
 msgid "For example:"
 msgstr ""
 
@@ -853,7 +853,7 @@ msgstr ""
 msgid "A Social Links Widget"
 msgstr ""
 
-#: includes/widgets/widget-socialmedia.php:197
+#: includes/widgets/widget-socialmedia.php:200
 msgid "Subscribe and Follow"
 msgstr ""
 

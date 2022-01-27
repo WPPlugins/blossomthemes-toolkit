@@ -254,21 +254,7 @@ class BlossomThemes_Toolkit_Cta extends WP_Widget {
         Or,
         <?php
             $obj->bttk_get_image_field( $this->get_field_id( 'widget-bg-image' ), $this->get_field_name( 'widget-bg-image' ),  $widget_bg_image, __( 'Upload Image', 'blossomthemes-toolkit' ) );
-    echo 
-    '<script>
-    jQuery(document).ready(function($){
-        $(".cta-button-number").on("change",function() {
-            if( $(this).val()== 2 )
-            {
-                $(this).parent().siblings(".button-one-info, .button-two-info").show();
-            }
-            else{
-                $(this).parent().siblings(".button-two-info").fadeOut();
-            }
-        });
-    });
 
-    </script>';
     }
     
     /**

@@ -45,6 +45,11 @@ class bttk_snapcode_widget extends WP_Widget {
 		//* Merge with defaults
 		$instance = wp_parse_args((array) $instance, $this->defaults);
 
+		if ( empty( $instance['snapcode'] ) ) {
+            // Display nothing if called in backend.
+            return;
+        }
+
 		echo $args['before_widget'];
 		ob_start();
 			if (empty($instance['snapcode'])) {

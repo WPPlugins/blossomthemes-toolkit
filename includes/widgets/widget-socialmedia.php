@@ -82,7 +82,10 @@ class Bttk_Social_Links extends WP_Widget {
      * @param array $instance Saved values from database.
      */
     public function widget( $args, $instance ) {
-        // print_r($instance);
+        if ( ! isset( $instance['social'] ) ) {
+            // Display nothing if called in backend.
+            return;
+        }
         $title  = ! empty( $instance['title'] ) ? $instance['title'] : '';        
         $size   = isset($instance['size'])?esc_attr($instance['size']):'20';
         echo $args['before_widget'];
