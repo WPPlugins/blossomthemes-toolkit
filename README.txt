@@ -3,9 +3,9 @@ Contributors: blossomthemes
 Donate link: https://blossomthemes.com
 Tags: toolkit, blossom
 Requires at least: 4.4.0
-Tested up to: 5.9
+Tested up to: 6.1
 Requires PHP: 5.6
-Stable tag: 2.2.2
+Stable tag: 2.2.4
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,9 +13,9 @@ BlossomThemes Toolkit provides you necessary widgets for better and effective bl
 
 == Description ==
 
-BlossomThemes Toolkit is a lightweight and safe plugin that generates 12 much-necessary custom widgets. This plugin is optimized for BlossomTheme’s themes but also works great with other themes. 
+BlossomThemes Toolkit is a lightweight and safe plugin that generates 12 much-necessary custom widgets. This plugin is optimized for BlossomTheme’s themes but also works great with other themes.
 
-= Widgets included in  BlossomThemes Toolkit = 
+= Widgets included in  BlossomThemes Toolkit =
 
 * Blossom: Advertisement-- This widget lets you add advertisements on your website.
 * Blossom: Author Bio-- You can place the author bio on sidebars using this widget.
@@ -46,11 +46,25 @@ BlossomThemes Toolkit is a lightweight and safe plugin that generates 12 much-ne
 
 == Changelog ==
 
+= 2.2.4 =
+Released on: 12th December, 2022
+
+* Compatibility Updates
+
+= 2.2.3 =
+Released on: 17th May, 2022
+
+Enhancements:
+* FontAwesome assests update and icon support added for Tiktok.
+
+Fixes:
+* Minor Bug fixes.
+
 = 2.2.2 =
 Released on: 28th July, 2021
 
 Enhancements:
-* WordPress 5.8 compatibility fixes for widgets. 
+* WordPress 5.8 compatibility fixes for widgets.
 
 Fixes:
 * Minor bug fixes.
@@ -61,7 +75,7 @@ Released on: 24th March, 2021
 
 Enhancements:
 
-* WordPress 5.7 compatibility test added. 
+* WordPress 5.7 compatibility test added.
 * Flush rewrite conditional added.
 * rel noopener noexternal support added to external widget links.
 * Admin JS support added for Posts and Pages in favor of Elementor.
@@ -162,18 +176,18 @@ Enhancement:
 * SVG updated for no featured images.
 * Filters added for theme support.
 
-= 2.1.2 = 
+= 2.1.2 =
 * CSS conflict issue fixed
 * Assets handler corrected
 
-= 2.1.1 = 
+= 2.1.1 =
 * Fontawesome 5.6.3 updated
 * Portfolio responsive design issue fixed
 
-= 2.1.0 = 
+= 2.1.0 =
 * Featured Page Widget Issue fixed
 
-= 2.0.9 = 
+= 2.0.9 =
 * Images optimized for lazy-loading
 * Portfolio locate template path updated
 

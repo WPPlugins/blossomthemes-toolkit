@@ -16,7 +16,7 @@
  * Plugin Name:       BlossomThemes Toolkit
  * Plugin URI:        https://wordpress.org/plugins/blossomthemes-toolkit/
  * Description:       BlossomThemes Toolkit provides you necessary widgets for better and effective blogging.
- * Version:           2.2.2
+ * Version:           2.2.4
  * Author:            blossomthemes
  * Author URI:        https://blossomthemes.com/
  * License:           GPL-2.0+
@@ -30,12 +30,12 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-define( 'BTTK_PLUGIN_VERSION', '2.2.2' );
+define( 'BTTK_PLUGIN_VERSION', '2.2.4' );
 define( 'BTTK_BASE_PATH', dirname( __FILE__ ) );
 define( 'BTTK_FILE_PATH', __FILE__ );
 define( 'BTTK_FILE_URL', rtrim( plugin_dir_url( __FILE__ ), '/' ) );
 add_image_size( 'post-slider-thumb-size', 330, 190, true );
-add_image_size( 'post-category-slider-size', 330, 350, true ); 
+add_image_size( 'post-category-slider-size', 330, 350, true );
 
 /**
  * The code that runs during plugin activation.
